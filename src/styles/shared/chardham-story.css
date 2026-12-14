@@ -1,0 +1,509 @@
+        /* =========================================================
+   MAIN SECTION
+========================================================= */
+
+        .Chardham-story {
+            width: 100%;
+            background: #304f5f;
+            padding: 58px 20px 48px;
+            overflow: hidden;
+            border-top: 2px solid #ff202d;
+        }
+
+        .Chardham-story-inner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        /* =========================================================
+   HEADING
+========================================================= */
+
+        .Chardham-story-heading {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .Chardham-story-heading h2 {
+            margin: 0 0 14px;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        .Chardham-story-heading p {
+            margin: 0;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+
+        /* =========================================================
+   CATEGORY NAVIGATION
+========================================================= */
+
+        .story-category-area {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .story-category-scroll {
+            flex: 1;
+            min-width: 0;
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            overflow-x: auto;
+            overflow-y: hidden;
+
+            scroll-behavior: smooth;
+
+            scrollbar-width: none;
+        }
+
+        .story-category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        /* CATEGORY BUTTON */
+
+        .story-category {
+            flex: 0 0 auto;
+
+            border: 1px solid #d1d1d1;
+            background: #ffffff;
+            color: #111111;
+
+            border-radius: 30px;
+
+            padding: 8px 17px;
+
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+
+            white-space: nowrap;
+
+            cursor: pointer;
+
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.2s ease;
+        }
+
+        .story-category:hover {
+            background: #ff202d;
+            border-color: #ff202d;
+            color: #ffffff;
+        }
+
+        .story-category.active {
+            background: #ff202d;
+            border-color: #ff202d;
+            color: #ffffff;
+        }
+
+
+        /* CATEGORY ARROWS */
+
+        .story-nav-btn {
+            flex: 0 0 auto;
+
+            width: 32px;
+            height: 32px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: #ffffff;
+            color: #647580;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 28px;
+            line-height: 1;
+
+            cursor: pointer;
+
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+
+            transition: 0.25s ease;
+        }
+
+        .story-nav-btn:hover {
+            background: #ff202d;
+            color: #ffffff;
+        }
+
+
+        /* =========================================================
+   PHOTO SLIDER
+========================================================= */
+
+        .story-photo-area {
+            width: 100%;
+            position: relative;
+        }
+
+        .story-photo-slider {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            overflow: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* =========================================================
+   PHOTO CARD
+========================================================= */
+
+        .story-photo-card {
+            position: relative;
+
+            width: 100%;
+            min-width: 0;
+
+            height: 285px;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            background: #dddddd;
+
+            cursor: pointer;
+        }
+
+
+        /* IMAGE */
+
+        .story-photo-card img {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            transition: transform 0.5s ease;
+        }
+
+
+        /* HOVER IMAGE */
+
+        .story-photo-card:hover img {
+            transform: scale(1.07);
+        }
+
+
+        /* DARK GRADIENT */
+
+        .story-photo-card::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            height: 110px;
+
+            background:
+                linear-gradient(to top,
+                    rgba(0, 0, 0, 0.70),
+                    rgba(0, 0, 0, 0));
+
+            pointer-events: none;
+        }
+
+
+        /* PHOTO TITLE */
+
+        .story-photo-title {
+            position: absolute;
+
+            left: 17px;
+            right: 15px;
+            bottom: 16px;
+
+            z-index: 2;
+
+            color: #ffffff;
+
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+
+            line-height: 1.3;
+
+            text-shadow:
+                0 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+
+        /* =========================================================
+   PHOTO ARROWS
+========================================================= */
+
+        .story-photo-arrow {
+            position: absolute;
+
+            top: 50%;
+            transform: translateY(-50%);
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: #ffffff;
+            color: #667783;
+
+            font-size: 31px;
+            line-height: 1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            z-index: 20;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.18);
+
+            transition: 0.25s ease;
+        }
+
+        .story-photo-arrow:hover {
+            background: #ff202d;
+            color: #ffffff;
+        }
+
+        .story-photo-prev {
+            left: 8px;
+        }
+
+        .story-photo-next {
+            right: 8px;
+        }
+
+
+        /* =========================================================
+   TABLET
+========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .Chardham-story {
+                padding: 50px 20px 45px;
+            }
+
+            .story-photo-slider {
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
+
+                gap: 14px;
+            }
+
+            .story-photo-card {
+                height: 280px;
+            }
+
+            .story-photo-prev {
+                left: -10px;
+            }
+
+            .story-photo-next {
+                right: -10px;
+            }
+
+        }
+
+
+        /* =========================================================
+   MOBILE
+========================================================= */
+
+        @media (max-width: 700px) {
+
+            .kesari-story {
+                padding: 42px 14px 40px;
+            }
+
+
+            /* HEADING */
+
+            .kesari-story-heading {
+                margin-bottom: 21px;
+            }
+
+            .kesari-story-heading h2 {
+                font-size: 23px;
+            }
+
+            .kesari-story-heading p {
+                font-size: 13px;
+                line-height: 1.5;
+                padding: 0 5px;
+            }
+
+
+            /* CATEGORY */
+
+            .story-category-area {
+                gap: 6px;
+                margin-bottom: 15px;
+            }
+
+            .story-category-scroll {
+                gap: 8px;
+            }
+
+            .story-category {
+                padding: 7px 13px;
+                font-size: 12px;
+            }
+
+            .story-nav-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 24px;
+            }
+
+
+            /* PHOTO SLIDER */
+
+            .story-photo-slider {
+                display: flex;
+
+                width: 100%;
+
+                gap: 12px;
+
+                overflow-x: auto;
+                overflow-y: hidden;
+
+                scroll-behavior: smooth;
+
+                scroll-snap-type: x mandatory;
+
+                scrollbar-width: none;
+
+                padding: 0 2px;
+            }
+
+            .story-photo-slider::-webkit-scrollbar {
+                display: none;
+            }
+
+
+            /* MOBILE CARD */
+
+            .story-photo-card {
+                flex: 0 0 calc(88% - 4px);
+
+                width: calc(88% - 4px);
+
+                height: 285px;
+
+                scroll-snap-align: start;
+            }
+
+
+            /* MOBILE ARROWS */
+
+            .story-photo-arrow {
+                width: 38px;
+                height: 38px;
+
+                font-size: 28px;
+            }
+
+            .story-photo-prev {
+                left: 4px;
+            }
+
+            .story-photo-next {
+                right: 4px;
+            }
+
+        }
+
+
+        /* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+        @media (max-width: 480px) {
+
+            .kesari-story {
+                padding: 38px 10px 36px;
+            }
+
+            .kesari-story-heading h2 {
+                font-size: 21px;
+            }
+
+            .kesari-story-heading p {
+                font-size: 12px;
+            }
+
+            .story-photo-card {
+                flex: 0 0 88%;
+                width: 88%;
+                height: 270px;
+            }
+
+            .story-photo-title {
+                font-size: 16px;
+                left: 14px;
+                bottom: 14px;
+            }
+
+        }
+
+
+        /* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+        @media (max-width: 360px) {
+
+            .kesari-story {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            .story-photo-card {
+                flex: 0 0 91%;
+                width: 91%;
+                height: 255px;
+            }
+
+            .story-category {
+                padding: 6px 11px;
+                font-size: 11px;
+            }
+
+        }

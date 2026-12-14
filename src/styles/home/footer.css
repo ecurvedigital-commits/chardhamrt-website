@@ -1,0 +1,263 @@
+            #cdPopup,
+            #cdPopup * {
+                box-sizing: border-box;
+            }
+
+            #cdPopup {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 999999;
+                background: rgba(12, 29, 54, .62);
+                backdrop-filter: blur(5px);
+                align-items: center;
+                justify-content: center;
+                padding: 15px;
+                font-family: Arial, sans-serif;
+            }
+
+            #cdPopup .cd-modal {
+                position: relative;
+                width: 100%;
+                max-width: 510px;
+                max-height: 92vh;
+                overflow-y: auto;
+                background: linear-gradient(145deg, #fff 55%, #fff3f3);
+                border: 1px solid #f2dada;
+                border-radius: 18px;
+                box-shadow: 0 20px 65px rgba(0, 0, 0, .25);
+                animation: cdPopupIn .35s ease;
+            }
+
+            @keyframes cdPopupIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(25px) scale(.97);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            #cdPopup .cd-top {
+                padding: 27px 28px 20px;
+                text-align: center;
+                background: linear-gradient(120deg, #fff0f0, #f8faff);
+                border-bottom: 1px solid #f1dddd;
+            }
+
+            #cdPopup .cd-tag {
+                display: inline-block;
+                padding: 7px 14px;
+                border-radius: 30px;
+                background: #f8e5e5;
+                color: #c92228;
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: 1.3px;
+                text-transform: uppercase;
+            }
+
+            #cdPopup .cd-top h2 {
+                color: #10264a;
+                font-size: 27px;
+                line-height: 1.25;
+                margin: 13px 0 7px;
+                font-weight: 800;
+            }
+
+            #cdPopup .cd-top h2 span {
+                color: #cf252a;
+            }
+
+            #cdPopup .cd-top p {
+                color: #63728a;
+                font-size: 13px;
+                line-height: 1.6;
+                margin: 0;
+            }
+
+            #cdPopup .cd-close {
+                position: absolute;
+                top: 12px;
+                right: 13px;
+                width: 32px;
+                height: 32px;
+                border: 0;
+                border-radius: 50%;
+                background: #cf252a;
+                color: white;
+                font-size: 21px;
+                cursor: pointer;
+                z-index: 2;
+            }
+
+            #cdPopup .cd-form {
+                padding: 23px 27px 27px;
+            }
+
+            #cdPopup .cd-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            #cdPopup .cd-field {
+                margin-bottom: 14px;
+            }
+
+            #cdPopup .cd-full {
+                grid-column: 1 / -1;
+            }
+
+            #cdPopup label {
+                display: block;
+                color: #172c4b;
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 7px;
+            }
+
+            #cdPopup input,
+            #cdPopup select,
+            #cdPopup textarea {
+                width: 100%;
+                min-height: 44px;
+                border: 1px solid #dce3ed;
+                border-radius: 8px;
+                padding: 11px 12px;
+                background: #fff;
+                color: #243650;
+                font-size: 13px;
+                outline: none;
+                font-family: inherit;
+            }
+
+            #cdPopup input:focus,
+            #cdPopup select:focus,
+            #cdPopup textarea:focus {
+                border-color: #cf252a;
+                box-shadow: 0 0 0 3px rgba(207, 37, 42, .08);
+            }
+
+            #cdPopup textarea {
+                resize: vertical;
+                min-height: 75px;
+            }
+
+            #cdPopup .cd-submit {
+                width: 100%;
+                border: 0;
+                border-radius: 8px;
+                padding: 15px;
+                background: linear-gradient(90deg, #d3262a, #b91820);
+                color: #fff;
+                font-size: 14px;
+                font-weight: 800;
+                letter-spacing: .5px;
+                cursor: pointer;
+                box-shadow: 0 7px 18px rgba(211, 38, 42, .2);
+            }
+
+            #cdPopup .cd-submit:hover {
+                background: #a9151c;
+            }
+
+            #cdPopup .cd-note {
+                text-align: center;
+                color: #778398;
+                font-size: 11px;
+                margin: 12px 0 0;
+            }
+
+            @media(max-width: 480px) {
+                #cdPopup .cd-modal {
+                    max-width: 100%;
+                    border-radius: 13px;
+                }
+
+                #cdPopup .cd-top {
+                    padding: 25px 18px 17px;
+                }
+
+                #cdPopup .cd-top h2 {
+                    font-size: 23px;
+                }
+
+                #cdPopup .cd-form {
+                    padding: 18px;
+                }
+
+                #cdPopup .cd-grid {
+                    grid-template-columns: 1fr;
+                    gap: 0;
+                }
+
+                #cdPopup .cd-full {
+                    grid-column: auto;
+                }
+            }
+
+
+            /* Increased Font Sizes for Chardhamrt Popup */
+
+            #cdPopup .cd-tag {
+                font-size: 12px;
+            }
+
+            #cdPopup .cd-top h2 {
+                font-size: 31px;
+            }
+
+            #cdPopup .cd-top p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            #cdPopup label {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            #cdPopup input,
+            #cdPopup select,
+            #cdPopup textarea {
+                font-size: 15px;
+                min-height: 48px;
+                padding: 12px 14px;
+            }
+
+            #cdPopup textarea {
+                min-height: 90px;
+            }
+
+            #cdPopup .cd-submit {
+                font-size: 16px;
+                padding: 16px;
+            }
+
+            #cdPopup .cd-note {
+                font-size: 13px;
+            }
+
+            @media(max-width: 480px) {
+                #cdPopup .cd-top h2 {
+                    font-size: 26px;
+                }
+
+                #cdPopup .cd-top p {
+                    font-size: 14px;
+                }
+
+                #cdPopup label {
+                    font-size: 14px;
+                }
+
+                #cdPopup input,
+                #cdPopup select,
+                #cdPopup textarea {
+                    font-size: 15px;
+                }
+            }

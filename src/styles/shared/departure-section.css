@@ -1,0 +1,211 @@
+.departure-section,
+.departure-section * {
+    box-sizing: border-box;
+}
+
+.departure-section {
+    width: 100%;
+    padding: 65px 20px;
+    background: #fffafa;
+    font-family: "Times New Roman", serif;
+}
+
+.departure-container {
+    max-width: 1050px;
+    width: 100%;
+    margin: auto;
+}
+
+.departure-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.departure-heading h2 {
+    color: #202020;
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 13px 0 9px;
+}
+
+.departure-heading p {
+    color: #777;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.departure-card {
+    background: #fff;
+    border: 1px solid #f1dada;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(100, 30, 30, 0.06);
+}
+
+.departure-card-heading {
+    display: grid;
+    grid-template-columns: 32% 68%;
+    background: #d9272e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.departure-card-heading span {
+    padding: 17px 25px;
+}
+
+.departure-card-heading span:first-child {
+    border-right: 1px solid rgba(255,255,255,0.3);
+}
+
+.departure-row {
+    display: grid;
+    grid-template-columns: 32% 68%;
+    min-height: 65px;
+    border-bottom: 1px solid #f0e4e4;
+    transition: background 0.25s ease;
+}
+
+.departure-row:last-child {
+    border-bottom: none;
+}
+
+.departure-row:nth-child(odd) {
+    background: #fffafa;
+}
+
+.departure-row:hover {
+    background: #fff0f0;
+}
+
+.month-name {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 25px;
+    border-right: 1px solid #f0e4e4;
+    color: #252525;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.month-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #df292f;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.departure-dates {
+    min-height: 65px;
+    padding: 12px 25px;
+}
+
+.departure-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-align: center;
+}
+
+.footer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e52b30;
+}
+
+@media (max-width: 768px) {
+    .departure-section {
+        padding: 45px 15px;
+    }
+
+    .departure-row {
+        min-height: 60px;
+    }
+
+    .month-name {
+        padding: 10px 15px;
+        font-size: 15px;
+        gap: 10px;
+    }
+
+    .departure-dates {
+        min-height: 60px;
+    }
+
+    .departure-card-heading span {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .departure-section {
+        padding: 38px 12px;
+    }
+
+    .departure-heading {
+        margin-bottom: 22px;
+    }
+
+    .departure-heading h2 {
+        font-size: 25px;
+    }
+
+    .departure-heading p {
+        font-size: 12px;
+    }
+
+    .departure-card-heading {
+        grid-template-columns: 38% 62%;
+        font-size: 10px;
+    }
+
+    .departure-card-heading span {
+        padding: 14px 10px;
+    }
+
+    .departure-row {
+        grid-template-columns: 38% 62%;
+        min-height: 56px;
+    }
+
+    .month-name {
+        padding: 9px 8px;
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .month-number {
+        width: 25px;
+        height: 25px;
+        font-size: 9px;
+    }
+
+    .departure-dates {
+        min-height: 56px;
+        padding: 8px;
+    }
+
+    .departure-footer {
+        font-size: 10px;
+    }
+}

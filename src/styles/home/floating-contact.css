@@ -1,0 +1,94 @@
+            .floating-contact {
+                position: fixed;
+                right: 22px;
+                bottom: 25px;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            .float-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                min-width: 155px;
+                padding: 14px 20px;
+                color: #fff;
+                text-decoration: none;
+                border-radius: 50px;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                font-weight: 700;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, .20);
+                transition: all .3s ease;
+            }
+
+            .float-btn i {
+                font-size: 21px;
+            }
+
+            .call-float {
+                background: red;
+                animation: callPulse 2s infinite;
+            }
+
+            .whatsapp-float {
+                background: #25D366;
+                animation: whatsappPulse 2s infinite;
+            }
+
+            .float-btn:hover {
+                transform: translateY(-5px) scale(1.04);
+                color: #fff;
+                box-shadow: 0 9px 25px rgba(0, 0, 0, .25);
+            }
+
+            @keyframes callPulse {
+
+                0%,
+                100% {
+                    box-shadow: 0 5px 20px rgba(23, 105, 224, .25);
+                }
+
+                50% {
+                    box-shadow: 0 5px 25px rgba(23, 105, 224, .65);
+                }
+            }
+
+            @keyframes whatsappPulse {
+
+                0%,
+                100% {
+                    box-shadow: 0 5px 20px rgba(37, 211, 102, .25);
+                }
+
+                50% {
+                    box-shadow: 0 5px 25px rgba(37, 211, 102, .65);
+                }
+            }
+
+            @media(max-width:600px) {
+                .floating-contact {
+                    right: 12px;
+                    bottom: 18px;
+                    gap: 10px;
+                }
+
+                .float-btn {
+                    min-width: auto;
+                    padding: 13px 17px;
+                    font-size: 12px;
+                }
+
+                .float-btn i {
+                    font-size: 19px;
+                }
+            }
+
+            @media(prefers-reduced-motion: reduce) {
+                .float-btn {
+                    animation: none;
+                }
+            }

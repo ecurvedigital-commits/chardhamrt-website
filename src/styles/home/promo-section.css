@@ -1,0 +1,299 @@
+        /* MAIN SECTION */
+        .promo-section {
+            width: 100%;
+            padding: 65px 0 55px;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: "Times New Roman", Times, serif !important;
+            background:
+                radial-gradient(ellipse at 50% 100%, #e8f1ff 0%, transparent 55%),
+                linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+            perspective: 1400px;
+        }
+
+        /* HEADING */
+        .promo-heading {
+            max-width: 1000px;
+            margin: 0 auto 35px;
+            padding: 0 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .promo-eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 8px 17px;
+            border-radius: 30px;
+            color: #2456a6;
+            background: #e8f0ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .promo-heading h2 {
+            margin: 0 0 12px;
+            color: #14243b;
+            font-size: 34px;
+            line-height: 1.3;
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .promo-heading p {
+            margin: 0;
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* SLIDER */
+        .promo-slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 35px 0 45px;
+            perspective: 1400px;
+        }
+
+        /* TRACK */
+        .promo-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            gap: 24px;
+            transform-style: preserve-3d;
+            animation: promoMove 65s linear infinite;
+        }
+
+        /* CARD */
+        .promo-card {
+            position: relative;
+            width: 430px;
+            height: 275px;
+            flex: 0 0 430px;
+            padding: 10px;
+            border-radius: 23px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, .85);
+            border: 1px solid rgba(255, 255, 255, .95);
+
+            box-shadow:
+                0 20px 40px rgba(29, 55, 100, .13),
+                0 8px 15px rgba(29, 55, 100, .08),
+                inset 0 1px 2px rgba(255, 255, 255, .9);
+
+            transform: rotateY(-7deg) rotateX(3deg);
+            transform-style: preserve-3d;
+
+            transition:
+                transform .65s cubic-bezier(.2, .8, .2, 1),
+                box-shadow .65s ease;
+        }
+
+        /* IMAGE BACKGROUND */
+        .promo-image-bg {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 16px;
+            isolation: isolate;
+        }
+
+        /* GRADIENT BACKGROUNDS */
+        .bg-blue {
+            background: linear-gradient(135deg, #b9d9ff, #426ba8);
+        }
+
+        .bg-orange {
+            background: linear-gradient(135deg, #ffe2b9, #d68b4b);
+        }
+
+        .bg-teal {
+            background: linear-gradient(135deg, #b5f0e8, #328f9b);
+        }
+
+        .bg-purple {
+            background: linear-gradient(135deg, #e4d3ff, #8562b9);
+        }
+
+        .bg-green {
+            background: linear-gradient(135deg, #d0edc5, #659c62);
+        }
+
+        .bg-pink {
+            background: linear-gradient(135deg, #ffdbdf, #c87891);
+        }
+
+        /* SOFT BACKGROUND GLOW */
+        .promo-image-bg::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .35);
+            filter: blur(35px);
+            z-index: -1;
+        }
+
+        /* IMAGE - KEEP FULL IMAGE VISIBLE */
+        .promo-image-bg img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            position: relative;
+            z-index: 1;
+            transition: transform .8s ease;
+            filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .20));
+        }
+
+        /* CARD NUMBER */
+        .promo-number {
+            position: absolute;
+            right: 20px;
+            bottom: 18px;
+            z-index: 3;
+            color: rgba(255, 255, 255, .95);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+        }
+
+        /* 3D HOVER */
+        .promo-card:hover {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-15px) scale(1.045);
+            box-shadow:
+                0 35px 65px rgba(29, 55, 100, .24),
+                0 15px 25px rgba(29, 55, 100, .12);
+            z-index: 5;
+        }
+
+        .promo-card:hover img {
+            transform: scale(1.08) translateZ(15px);
+        }
+
+        /* CARD LIGHT REFLECTION */
+        .promo-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(125deg,
+                    rgba(255, 255, 255, .35),
+                    transparent 35%,
+                    transparent 75%,
+                    rgba(255, 255, 255, .12));
+        }
+
+        /* CONTINUOUS SLIDER */
+        @keyframes promoMove {
+            from {
+                transform: translateX(-50%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* PAUSE ON HOVER */
+        .promo-slider:hover .promo-track {
+            animation-play-state: paused;
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+            .promo-card {
+                width: 340px;
+                height: 225px;
+                flex-basis: 340px;
+            }
+
+            .promo-track {
+                gap: 18px;
+                animation-duration: 55s;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            .promo-section {
+                padding: 42px 0 35px;
+            }
+
+            .promo-heading {
+                margin-bottom: 20px;
+                padding: 0 15px;
+            }
+
+            .promo-eyebrow {
+                font-size: 9px;
+                letter-spacing: 1.5px;
+            }
+
+            .promo-heading h2 {
+                font-size: 24px;
+            }
+
+            .promo-heading p {
+                font-size: 13px;
+            }
+
+            .promo-slider {
+                padding: 25px 0 35px;
+            }
+
+            .promo-card {
+                width: 280px;
+                height: 190px;
+                flex-basis: 280px;
+                padding: 7px;
+                border-radius: 16px;
+                transform: rotateY(-4deg);
+            }
+
+            .promo-image-bg {
+                border-radius: 11px;
+            }
+
+            .promo-track {
+                gap: 13px;
+                animation-duration: 45s;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 380px) {
+            .promo-card {
+                width: 250px;
+                height: 170px;
+                flex-basis: 250px;
+            }
+
+            .promo-heading h2 {
+                font-size: 21px;
+            }
+        }
+
+        /* REDUCED MOTION */
+        @media (prefers-reduced-motion: reduce) {
+            .promo-track {
+                animation: none;
+                transform: none;
+            }
+
+            .promo-card,
+            .promo-card img {
+                transition: none;
+            }
+        }

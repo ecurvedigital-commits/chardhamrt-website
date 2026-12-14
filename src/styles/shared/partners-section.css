@@ -1,0 +1,330 @@
+        .partners-section,
+        .partners-section * {
+            box-sizing: border-box;
+        }
+
+        .partners-section {
+            --p-blue: #28566f;
+            --p-red: #f3293d;
+            --p-muted: #60798c;
+
+            width: 100%;
+            padding: 42px 24px 30px;
+            overflow: hidden;
+            color: var(--p-blue);
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(ellipse at 5% 10%, #f8eeee 0%, transparent 38%),
+                radial-gradient(ellipse at 95% 5%, #dff1f5 0%, transparent 43%),
+                linear-gradient(120deg, #f8fbfc, #edf7f9 55%, #f8fbfc);
+        }
+
+        .partners-container {
+            width: 100%;
+            max-width: 1240px;
+            margin: auto;
+        }
+
+        .partners-heading {
+            margin-bottom: 39px;
+            text-align: center;
+        }
+
+        .partners-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 7px 13px;
+            border: 1px solid #dce8ed;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .8);
+            color: var(--p-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .partners-heading h2 {
+            margin: 0;
+            color: var(--p-blue);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(32px, 4vw, 43px);
+            line-height: 1.2;
+        }
+
+        .partners-heading h2 span {
+            color: var(--p-red);
+        }
+
+        .partners-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 110px;
+            height: 14px;
+            margin: 3px auto 8px;
+            border-bottom: 1px solid #cbdde4;
+        }
+
+        .partners-divider i {
+            width: 8px;
+            height: 8px;
+            margin-top: 14px;
+            background: var(--p-red);
+            transform: rotate(45deg);
+        }
+
+        .partners-heading>p {
+            max-width: 700px;
+            margin: 16px auto 0;
+            color: var(--p-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Infinite CSS marquee */
+        .partners-marquee {
+            width: 100%;
+            overflow: hidden;
+            padding: 2px 1px 18px;
+        }
+
+        .partners-track {
+            display: flex;
+            width: max-content;
+            align-items: stretch;
+            animation: partners-scroll 36s linear infinite;
+            will-change: transform;
+        }
+
+        /* Stop smoothly while cursor is over the cards */
+        .partners-marquee:hover .partners-track {
+            animation-play-state: paused;
+        }
+
+        .partners-group {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: stretch;
+            gap: 17px;
+            padding-right: 17px;
+        }
+
+        .partner-card {
+            display: flex;
+            flex: 0 0 226px;
+            flex-direction: column;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #dce8ed;
+            border-radius: 17px;
+            background: rgba(255, 255, 255, .93);
+            box-shadow: 0 9px 22px rgba(43, 80, 102, .07);
+            text-align: center;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 28px rgba(43, 80, 102, .13);
+        }
+
+        .partner-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 134px;
+            margin-bottom: 12px;
+            padding: 9px;
+            overflow: hidden;
+            border-radius: 11px;
+            background: linear-gradient(145deg, #fbfdfe, #f0f6f8);
+        }
+
+        .partner-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .partner-card h3 {
+            margin: 0 0 7px;
+            color: #244e68;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .partner-card>p {
+            margin: 0 0 4px;
+            color: #71869a;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .partner-number {
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .partner-number strong {
+            color: #2b83a6;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .partner-number span {
+            color: #365d76;
+            font-size: 9px;
+            line-height: 1.5;
+        }
+
+        .partner-wordmark {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .partner-wordmark strong {
+            color: #28566f;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            overflow-wrap: anywhere;
+        }
+
+        .partner-wordmark span {
+            color: #60798c;
+            font-size: 10px;
+        }
+
+        @keyframes partners-scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partners-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 5px;
+        }
+
+        .partners-footer>span {
+            width: 45px;
+            height: 1px;
+            background: #cbdde4;
+        }
+
+        .partners-footer p {
+            margin: 0;
+            color: #526f83;
+            font-size: 10px;
+            letter-spacing: .4px;
+            text-align: center;
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            .partners-section {
+                padding: 35px 18px 25px;
+            }
+
+            .partners-heading {
+                margin-bottom: 28px;
+            }
+
+            .partner-card {
+                flex-basis: 205px;
+            }
+
+            .partner-logo {
+                height: 120px;
+            }
+
+            .partners-track {
+                animation-duration: 32s;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .partners-section {
+                padding: 32px 14px 24px;
+            }
+
+            .partners-heading h2 {
+                font-size: 31px;
+            }
+
+            .partners-heading>p {
+                font-size: 12px;
+            }
+
+            .partners-group {
+                gap: 12px;
+                padding-right: 12px;
+            }
+
+            .partner-card {
+                flex-basis: 175px;
+                padding: 8px;
+                border-radius: 13px;
+            }
+
+            .partner-logo {
+                height: 105px;
+                padding: 7px;
+                margin-bottom: 10px;
+                border-radius: 9px;
+            }
+
+            .partner-card h3 {
+                font-size: 12px;
+            }
+
+            .partner-card>p {
+                font-size: 9px;
+            }
+
+            .partner-number strong {
+                font-size: 29px;
+            }
+
+            .partner-wordmark strong {
+                font-size: 16px;
+            }
+
+            .partners-track {
+                animation-duration: 28s;
+            }
+
+            .partners-footer {
+                gap: 8px;
+            }
+
+            .partners-footer>span {
+                width: 18px;
+                flex-shrink: 0;
+            }
+
+            .partners-footer p {
+                font-size: 9px;
+                letter-spacing: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .partners-track {
+                animation: none;
+                transform: none;
+            }
+        }

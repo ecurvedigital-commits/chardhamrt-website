@@ -1,0 +1,147 @@
+.destination-route,
+.destination-route * {
+    box-sizing: border-box;
+}
+
+.destination-route {
+    width: 100%;
+    padding: 45px 20px;
+    background: #f7f8f5;
+    font-family: "Times New Roman", serif;
+    overflow: hidden;
+}
+
+.route-container {
+    max-width: 1150px;
+    width: 100%;
+    margin: auto;
+}
+
+.route-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.route-heading > span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #b68b45;
+}
+
+.route-heading h2 {
+    font-size: 38px;
+    color: #163d49;
+    margin: 10px 0;
+}
+
+.route-heading h2 strong {
+    color: #b68b45;
+    font-style: italic;
+}
+
+.route-heading p {
+    color: #788580;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.route-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px 12px;
+    padding: 25px 20px;
+    background: #fff;
+    border: 1px solid #e9e7df;
+    border-radius: 10px;
+}
+
+.route-place {
+    color: #183f46;
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.route-place:hover {
+    color: #bd8b3d;
+}
+
+.route-arrow {
+    color: #bd9554;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.route-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 23px;
+    color: #8b9187;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.route-footer span {
+    width: 35px;
+    height: 1px;
+    background: #d9bd8d;
+}
+
+@media(max-width: 768px) {
+    .route-flow {
+        gap: 12px 10px;
+    }
+
+    .route-place {
+        font-size: 15px;
+    }
+
+    .route-arrow {
+        font-size: 18px;
+    }
+}
+
+@media(max-width: 550px) {
+    .destination-route {
+        padding: 35px 13px;
+    }
+
+    .route-heading h2 {
+        font-size: 30px;
+    }
+
+    .route-heading p {
+        font-size: 12px;
+    }
+
+    .route-flow {
+        padding: 20px 12px;
+        gap: 13px 9px;
+    }
+
+    .route-place {
+        font-size: 13px;
+    }
+
+    .route-arrow {
+        font-size: 16px;
+    }
+
+    .route-footer {
+        font-size: 8px;
+        letter-spacing: 1px;
+        gap: 7px;
+    }
+
+    .route-footer span {
+        width: 15px;
+    }
+}

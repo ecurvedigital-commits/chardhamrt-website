@@ -1,0 +1,582 @@
+.yatra-rules,
+.yatra-rules * {
+    box-sizing: border-box;
+}
+
+.yatra-rules {
+    width: 100%;
+    padding: 75px 20px;
+    background: #fbf6ed;
+    font-family: "Times New Roman", serif;
+    color: #40342d;
+}
+
+.rules-container {
+    max-width: 1050px;
+    width: 100%;
+    margin: auto;
+}
+
+.rules-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.rules-heading > span {
+    color: #a77b37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.rules-heading h2 {
+    margin: 12px 0;
+    color: #63251e;
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+.rules-heading p {
+    margin: 0;
+    color: #77716a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.rules-card {
+    padding: 27px 30px;
+    margin-bottom: 22px;
+    background: #fff;
+    border: 1px solid #eadcc7;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(75, 44, 18, .05);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.rules-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(75, 44, 18, .09);
+}
+
+.rules-card-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #eee5d8;
+}
+
+.rules-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f8efe0;
+    color: #8c652d;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.rules-card-title h3 {
+    margin: 0;
+    color: #63251e;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.rules-card-title small {
+    display: block;
+    margin-top: 5px;
+    color: #a77b37;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.included-title .rules-icon {
+    background: #edf5eb;
+    color: #397b43;
+}
+
+.excluded-title .rules-icon,
+.safety-title .rules-icon {
+    background: #fff0ed;
+    color: #c34736;
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rules-list li {
+    position: relative;
+    padding-left: 27px;
+    margin-bottom: 14px;
+    color: #514940;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.rules-list li:last-child {
+    margin-bottom: 0;
+}
+
+.rules-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f7efdf;
+    color: #9c7438;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.excluded-title + .rules-list li::before,
+.safety-title + .rules-list li::before {
+    content: "!";
+    background: #fff0ed;
+    color: #c34736;
+}
+
+.safety-card {
+    border-color: #efd5ce;
+    background: #fffdfc;
+}
+
+.safety-card .rules-card-title {
+    border-bottom-color: #f1dfda;
+}
+
+.terms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.term-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.term-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #63251e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.term-item p {
+    margin: 3px 0 0;
+    color: #514940;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.rules-footer {
+    text-align: center;
+    padding: 35px 20px 10px;
+}
+
+.footer-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #d8bd8b;
+    border-radius: 50%;
+    color: #a77b37;
+    font-size: 25px;
+}
+
+.rules-footer h3 {
+    margin: 15px 0 8px;
+    color: #63251e;
+    font-size: 23px;
+}
+
+.rules-footer p {
+    margin: 0;
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .yatra-rules {
+        padding: 55px 16px;
+    }
+
+    .rules-card {
+        padding: 23px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .yatra-rules {
+        padding: 42px 12px;
+    }
+
+    .rules-heading {
+        margin-bottom: 28px;
+    }
+
+    .rules-heading p {
+        font-size: 12px;
+    }
+
+    .rules-card {
+        padding: 20px 16px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    .rules-card-title {
+        gap: 11px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+    }
+
+    .rules-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 17px;
+    }
+
+    .rules-card-title h3 {
+        font-size: 16px;
+    }
+
+    .rules-list li,
+    .term-item p {
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .rules-list li {
+        padding-left: 24px;
+        margin-bottom: 12px;
+    }
+
+    .term-item {
+        gap: 11px;
+    }
+
+    .term-number {
+        width: 29px;
+        height: 29px;
+        font-size: 10px;
+    }
+
+    .rules-footer h3 {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   CHARDHAM WEBSITE - RED & WHITE THEME
+   Inspired by Reference Screenshot
+========================================= */
+
+:root {
+    --ch-red: #d9272e;
+    --ch-red-dark: #b91f26;
+    --ch-light-red: #fff0f0;
+    --ch-pink-bg: #fff8f8;
+    --ch-white: #ffffff;
+    --ch-dark: #242424;
+    --ch-text: #555555;
+    --ch-border: #f1dada;
+}
+
+/* GLOBAL FONT */
+.sacred-dhams,
+.sacred-dhams *,
+.destination-route,
+.destination-route *,
+.departure-section,
+.departure-section *,
+.journey-section,
+.journey-section *,
+.yatra-rules,
+.yatra-rules * {
+    font-family: "Times New Roman", serif !important;
+}
+
+/* SECTION BACKGROUNDS */
+.sacred-dhams {
+    background: var(--ch-white) !important;
+}
+
+.destination-route {
+    background: var(--ch-pink-bg) !important;
+}
+
+.departure-section {
+    background: var(--ch-white) !important;
+}
+
+.journey-section {
+    background: var(--ch-pink-bg) !important;
+}
+
+.yatra-rules {
+    background: var(--ch-white) !important;
+}
+
+/* MAIN HEADINGS */
+.dhams-heading h2,
+.route-heading h2,
+.departure-heading h2,
+.journey-heading h2,
+.rules-heading h2 {
+    color: var(--ch-dark) !important;
+    font-style: normal !important;
+}
+
+.dhams-heading h2 span,
+.route-heading h2 strong {
+    color: var(--ch-red) !important;
+}
+
+.dhams-heading > p,
+.heading-top b,
+.heading-top span,
+.route-heading > span,
+.journey-heading > span,
+.rules-heading > span {
+    color: var(--ch-red) !important;
+}
+
+.heading-line {
+    border-bottom-color: var(--ch-red) !important;
+}
+
+/* DHAM CARDS */
+.dham-box {
+    background: var(--ch-white) !important;
+    border-color: var(--ch-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08) !important;
+}
+
+.dham-box:hover {
+    box-shadow: 0 9px 22px rgba(217,39,46,.13) !important;
+}
+
+.dham-content {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff5f5
+    ) !important;
+}
+
+.dham-content h3 {
+    color: var(--ch-dark) !important;
+}
+
+.dham-content p {
+    color: var(--ch-text) !important;
+}
+
+.dham-icon {
+    color: var(--ch-red) !important;
+}
+
+/* DESTINATION ROUTE */
+.route-flow {
+    background: var(--ch-white) !important;
+    border: 1px solid var(--ch-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.route-place {
+    color: var(--ch-dark) !important;
+}
+
+.route-place:hover {
+    color: var(--ch-red) !important;
+}
+
+.route-arrow {
+    color: var(--ch-red) !important;
+}
+
+.route-footer {
+    color: var(--ch-red) !important;
+}
+
+.route-footer span {
+    background: var(--ch-red) !important;
+}
+
+/* DEPARTURE TABLE */
+.departure-card {
+    border: 1px solid var(--ch-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05) !important;
+}
+
+.departure-card-heading {
+    background: var(--ch-red) !important;
+    color: var(--ch-white) !important;
+}
+
+.departure-row {
+    border-bottom-color: var(--ch-border) !important;
+}
+
+.departure-row:nth-child(odd) {
+    background: #fffafa !important;
+}
+
+.departure-row:hover {
+    background: var(--ch-light-red) !important;
+}
+
+.month-name {
+    color: var(--ch-dark) !important;
+}
+
+.month-number {
+    background: var(--ch-light-red) !important;
+    color: var(--ch-red) !important;
+}
+
+/* JOURNEY TIMELINE */
+.journey-card {
+    background: var(--ch-white) !important;
+    border: 1px solid var(--ch-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.06) !important;
+}
+
+.journey-card:hover {
+    box-shadow: 0 10px 25px rgba(217,39,46,.12) !important;
+}
+
+.timeline-marker {
+    background: var(--ch-red) !important;
+    box-shadow: 0 0 0 1px var(--ch-red),
+                0 5px 15px #00000018 !important;
+}
+
+.journey-timeline::before {
+    background: linear-gradient(
+        var(--ch-red),
+        #f2b5b5
+    ) !important;
+}
+
+.journey-details h3 {
+    color: var(--ch-dark) !important;
+}
+
+.day-topline {
+    color: var(--ch-red) !important;
+}
+
+.photo-location {
+    background: var(--ch-red) !important;
+}
+
+.meal-tags span {
+    background: var(--ch-light-red) !important;
+    color: var(--ch-red-dark) !important;
+}
+
+.stay-info {
+    color: var(--ch-text) !important;
+}
+
+.stay-dot {
+    background: var(--ch-red) !important;
+}
+
+/* RULES & REGULATIONS */
+.rules-card {
+    background: var(--ch-white) !important;
+    border: 1px solid var(--ch-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.05) !important;
+}
+
+.rules-card:hover {
+    box-shadow: 0 10px 25px rgba(217,39,46,.10) !important;
+}
+
+.rules-card-title {
+    border-bottom-color: var(--ch-border) !important;
+}
+
+.rules-card-title h3,
+.rules-footer h3 {
+    color: var(--ch-dark) !important;
+}
+
+.rules-icon {
+    background: var(--ch-light-red) !important;
+    color: var(--ch-red) !important;
+}
+
+.rules-list li,
+.term-item p {
+    color: var(--ch-text) !important;
+}
+
+.rules-list li::before {
+    background: var(--ch-light-red) !important;
+    color: var(--ch-red) !important;
+}
+
+.term-number {
+    background: var(--ch-red) !important;
+    color: var(--ch-white) !important;
+}
+
+.footer-symbol {
+    border-color: var(--ch-red) !important;
+    color: var(--ch-red) !important;
+}
+
+/* MOBILE POLISH */
+@media (max-width: 550px) {
+    .dham-box,
+    .journey-card,
+    .rules-card,
+    .departure-card {
+        border-radius: 10px !important;
+    }
+
+    .dhams-heading h2 {
+        color: var(--ch-dark) !important;
+    }
+
+    .route-flow {
+        padding: 18px 12px !important;
+    }
+}

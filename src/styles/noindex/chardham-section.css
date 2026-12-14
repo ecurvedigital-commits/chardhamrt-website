@@ -1,0 +1,578 @@
+/* =========================================================
+   CHAR DHAM SECTION
+========================================================= */
+
+.chardham-section {
+
+    width: 100%;
+
+    padding: 55px 5% 65px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fffdf8 0%,
+            #ffffff 100%
+        );
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.chardham-heading {
+
+    text-align: center;
+
+    max-width: 850px;
+
+    margin: 0 auto 25px;
+}
+
+
+.chardham-heading h2 {
+
+    margin: 0 0 10px;
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    color: #222;
+
+    line-height: 1.2;
+}
+
+
+.chardham-heading h2 span {
+
+    color: #e53935;
+}
+
+
+.chardham-heading p {
+
+    margin: 0;
+
+    color: #777;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.chardham-tabs {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+
+.chardham-tab {
+
+    border: 1px solid #e8a800;
+
+    background: #fff;
+
+    color: #333;
+
+    padding: 11px 20px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.chardham-tab:hover {
+
+    background: #fff3d1;
+
+    border-color: #d99500;
+}
+
+
+.chardham-tab.active {
+
+    background: #fff;
+
+    color: black;
+
+    border-color: #f4a900;
+}
+
+
+
+/* =========================================================
+   STATIC CARD CONTAINER
+========================================================= */
+
+.chardham-cards {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+}
+
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.dham-card {
+
+    width: 100%;
+
+    background: #fff;
+
+    border: 1.5px solid #efa900;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.07);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    box-sizing: border-box;
+}
+
+
+.dham-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.dham-image {
+
+    width: 100%;
+
+    height: 150px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #eee;
+}
+
+
+.dham-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+
+.dham-card:hover .dham-image img {
+
+    transform: scale(1.05);
+}
+
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.dham-badge {
+
+    position: absolute;
+
+    top: 10px;
+
+    left: 10px;
+
+    padding: 5px 9px;
+
+    background: #e53935;
+
+    color: #fff;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+}
+
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.dham-content {
+
+    padding: 13px 14px 15px;
+}
+
+
+.dham-content h3 {
+
+    margin: 0 0 9px;
+
+    color: #222;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.dham-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding-bottom: 11px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #666;
+
+    font-size: 11px;
+}
+
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.dham-price {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding-top: 11px;
+}
+
+
+.dham-price small {
+
+    color: #777;
+
+    font-size: 11px;
+}
+
+
+.dham-price strong {
+
+    color: #e53935;
+
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.dham-btn {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 9px 12px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: #f4a900;
+
+    color: #fff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.dham-btn:hover {
+
+    background: #df9200;
+}
+
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .chardham-section {
+
+        padding-left: 25px;
+
+        padding-right: 25px;
+    }
+
+
+    .chardham-cards {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+
+    .dham-image {
+
+        height: 170px;
+    }
+
+}
+
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .chardham-section {
+
+        padding: 40px 15px 50px;
+    }
+
+
+    .chardham-heading {
+
+        margin-bottom: 20px;
+    }
+
+
+    .chardham-heading h2 {
+
+        font-size: 25px;
+    }
+
+
+    .chardham-heading p {
+
+        font-size: 13px;
+
+        line-height: 1.5;
+    }
+
+
+    .chardham-tabs {
+
+        gap: 7px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .chardham-tab {
+
+        padding: 9px 12px;
+
+        font-size: 11px;
+    }
+
+
+    .chardham-cards {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+
+    .dham-image {
+
+        height: 125px;
+    }
+
+
+    .dham-content {
+
+        padding: 10px;
+    }
+
+
+    .dham-content h3 {
+
+        font-size: 14px;
+
+        margin-bottom: 7px;
+    }
+
+
+    .dham-info {
+
+        font-size: 9px;
+
+        padding-bottom: 8px;
+    }
+
+
+    .dham-price {
+
+        padding-top: 8px;
+    }
+
+
+    .dham-price small {
+
+        font-size: 9px;
+    }
+
+
+    .dham-price strong {
+
+        font-size: 14px;
+    }
+
+
+    .dham-btn {
+
+        margin-top: 9px;
+
+        padding: 8px 5px;
+
+        font-size: 10px;
+    }
+
+
+    .dham-badge {
+
+        top: 7px;
+
+        left: 7px;
+
+        padding: 4px 6px;
+
+        font-size: 8px;
+    }
+
+}
+
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .chardham-cards {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .dham-image {
+
+        height: 180px;
+    }
+
+
+    .dham-content h3 {
+
+        font-size: 16px;
+    }
+
+
+    .dham-price strong {
+
+        font-size: 17px;
+    }
+
+}
+
+/*MOBILE VIEW FIXED */

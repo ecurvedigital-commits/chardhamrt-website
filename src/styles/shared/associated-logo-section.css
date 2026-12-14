@@ -1,0 +1,798 @@
+        /* =========================================================
+   MAIN SECTION
+========================================================= */
+
+        .associated-logo-section {
+
+            position: relative;
+
+            width: 100%;
+
+            padding: 65px 20px 55px;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(circle at 8% 30%,
+                    rgba(237, 32, 40, 0.07),
+                    transparent 28%),
+
+                radial-gradient(circle at 92% 25%,
+                    rgba(50, 145, 180, 0.12),
+                    transparent 30%),
+
+                linear-gradient(135deg,
+                    #f9fcfd 0%,
+                    #edf7fa 50%,
+                    #ffffff 100%);
+
+            border-top: 2px solid #ed2028;
+
+        }
+
+
+        /* =========================================================
+   BACKGROUND CIRCLES
+========================================================= */
+
+        .associated-bg-circle {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+        }
+
+
+        .associated-circle-one {
+
+            width: 420px;
+            height: 420px;
+
+            left: -250px;
+            top: -190px;
+
+            background:
+                radial-gradient(circle,
+                    rgba(255, 255, 255, 0.95),
+                    rgba(214, 235, 244, 0.3),
+                    transparent 70%);
+
+        }
+
+
+        .associated-circle-two {
+
+            width: 450px;
+            height: 450px;
+
+            right: -260px;
+            bottom: -250px;
+
+            background:
+                radial-gradient(circle,
+                    rgba(237, 32, 40, 0.07),
+                    transparent 70%);
+
+        }
+
+
+        /* =========================================================
+   CONTAINER
+========================================================= */
+
+        .associated-logo-container {
+
+            position: relative;
+
+            z-index: 3;
+
+            width: 100%;
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =========================================================
+   HEADING
+========================================================= */
+
+        .associated-logo-heading {
+
+            text-align: center;
+
+            max-width: 850px;
+
+            margin: 0 auto 38px;
+
+        }
+
+
+        .associated-logo-label {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 8px 18px;
+
+            border-radius: 50px;
+
+            background: rgba(255, 255, 255, 0.88);
+
+            border: 1px solid #dce7eb;
+
+            color: #304f5f;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.7px;
+
+            box-shadow:
+                0 6px 20px rgba(40, 70, 85, 0.07);
+
+        }
+
+
+        .associated-logo-label span {
+
+            color: #ed2028;
+
+        }
+
+
+        .associated-logo-heading h2 {
+
+            margin: 16px 0 8px;
+
+            color: #294654;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: 42px;
+
+            line-height: 1.15;
+
+        }
+
+
+        .associated-logo-heading h2 strong {
+
+            color: #ed2028;
+
+        }
+
+
+        .associated-title-line {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin: 10px 0 14px;
+
+        }
+
+
+        .associated-title-line i {
+
+            width: 45px;
+
+            height: 1px;
+
+            background: #cbd9df;
+
+        }
+
+
+        .associated-title-line b {
+
+            width: 8px;
+
+            height: 8px;
+
+            background: #ed2028;
+
+            transform: rotate(45deg);
+
+        }
+
+
+        .associated-logo-heading p {
+
+            max-width: 760px;
+
+            margin: 0 auto;
+
+            color: #647680;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================================================
+   SLIDER
+========================================================= */
+
+        .associated-logo-slider {
+
+            position: relative;
+
+            width: 100%;
+
+        }
+
+
+        .associated-logo-track {
+
+            display: flex;
+
+            gap: 17px;
+
+            width: 100%;
+
+            overflow: hidden;
+
+            padding: 8px 2px 18px;
+
+        }
+
+
+        /* =========================================================
+   LOGO CARD
+========================================================= */
+
+        .associated-logo-card {
+
+            position: relative;
+
+            flex: 0 0 calc((100% - 68px) / 5);
+
+            min-width: 0;
+
+            height: 205px;
+
+            padding: 13px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            background:
+
+                linear-gradient(145deg,
+                    rgba(255, 255, 255, 0.98),
+                    rgba(246, 251, 253, 0.96));
+
+            border: 1px solid #dfe9ed;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 25px rgba(40, 65, 78, 0.10);
+
+            overflow: hidden;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+
+        }
+
+
+        .associated-logo-card:hover {
+
+            transform: translateY(-6px);
+
+            border-color: #ed2028;
+
+            box-shadow:
+                0 15px 32px rgba(40, 65, 78, 0.15);
+
+        }
+
+
+        /* =========================================================
+   LOGO IMAGE AREA
+========================================================= */
+
+        .associated-logo-image {
+
+            width: 100%;
+
+            height: 142px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 15px;
+
+            background:
+                linear-gradient(135deg,
+                    #ffffff,
+                    #f1f7f9);
+
+            overflow: hidden;
+
+        }
+
+
+        /* LOGO */
+
+        .associated-logo-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            max-width: 180px;
+
+            max-height: 115px;
+
+            display: block;
+
+            object-fit: contain;
+
+            transition:
+                transform 0.35s ease;
+
+        }
+
+
+        .associated-logo-card:hover .associated-logo-image img {
+
+            transform: scale(1.06);
+
+        }
+
+
+        /* =========================================================
+   LOGO NAME
+========================================================= */
+
+        .associated-logo-name {
+
+            text-align: center;
+
+            padding: 4px 3px 2px;
+
+        }
+
+
+        .associated-logo-name h3 {
+
+            margin: 0 0 3px;
+
+            color: #304f5f;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            line-height: 1.2;
+
+        }
+
+
+        .associated-logo-name span {
+
+            color: #7b8b93;
+
+            font-size: 9px;
+
+        }
+
+
+        /* =========================================================
+   TEXT LOGO FALLBACK
+========================================================= */
+
+        .text-logo {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+        }
+
+
+        .text-logo strong {
+
+            color: #ed2028;
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .text-logo small {
+
+            margin-top: 5px;
+
+            color: #304f5f;
+
+            font-size: 9px;
+
+            line-height: 1.4;
+
+        }
+
+
+        .tourist-care strong {
+
+            color: #287b9d;
+
+            font-size: 34px;
+
+        }
+
+
+        .travel-network strong {
+
+            color: #304f5f;
+
+            font-size: 22px;
+
+        }
+
+
+        /* =========================================================
+   ARROWS
+========================================================= */
+
+        .associated-logo-arrow {
+
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            z-index: 10;
+
+            width: 42px;
+
+            height: 42px;
+
+            border: 1px solid #dfe8ec;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+
+            color: #304f5f;
+
+            font-size: 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 18px rgba(0, 0, 0, 0.13);
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .associated-logo-arrow:hover {
+
+            background: #ed2028;
+
+            border-color: #ed2028;
+
+            color: #ffffff;
+
+        }
+
+
+        .associated-logo-prev {
+
+            left: -21px;
+
+        }
+
+
+        .associated-logo-next {
+
+            right: -21px;
+
+        }
+
+
+        /* =========================================================
+   BOTTOM
+========================================================= */
+
+        .associated-logo-bottom {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 12px;
+
+        }
+
+
+        .associated-logo-bottom span {
+
+            width: 55px;
+
+            height: 1px;
+
+            background: #cbd9df;
+
+        }
+
+
+        .associated-logo-bottom p {
+
+            margin: 0;
+
+            color: #73848c;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.4px;
+
+        }
+
+
+        /* =========================================================
+   TABLET
+========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .associated-logo-card {
+
+                flex: 0 0 calc((100% - 34px) / 3);
+
+            }
+
+            .associated-logo-prev {
+
+                left: -15px;
+
+            }
+
+            .associated-logo-next {
+
+                right: -15px;
+
+            }
+
+        }
+
+
+        /* =========================================================
+   MOBILE
+========================================================= */
+
+        @media (max-width: 700px) {
+
+            .associated-logo-section {
+
+                padding: 48px 14px 42px;
+
+            }
+
+
+            .associated-logo-heading {
+
+                margin-bottom: 28px;
+
+            }
+
+
+            .associated-logo-label {
+
+                font-size: 9px;
+
+                letter-spacing: 1.2px;
+
+                padding: 7px 13px;
+
+            }
+
+
+            .associated-logo-heading h2 {
+
+                font-size: 31px;
+
+            }
+
+
+            .associated-logo-heading p {
+
+                font-size: 12px;
+
+                line-height: 1.6;
+
+            }
+
+
+            /* MOBILE SLIDER */
+
+            .associated-logo-track {
+
+                gap: 12px;
+
+                overflow-x: auto;
+
+                scrollbar-width: none;
+
+                scroll-behavior: smooth;
+
+            }
+
+
+            .associated-logo-track::-webkit-scrollbar {
+
+                display: none;
+
+            }
+
+
+            .associated-logo-card {
+
+                flex: 0 0 calc(50% - 6px);
+
+                height: 190px;
+
+                padding: 10px;
+
+            }
+
+
+            .associated-logo-image {
+
+                height: 130px;
+
+                padding: 10px;
+
+            }
+
+
+            .associated-logo-image img {
+
+                max-height: 105px;
+
+            }
+
+
+            .associated-logo-name h3 {
+
+                font-size: 11px;
+
+            }
+
+
+            .associated-logo-name span {
+
+                font-size: 8px;
+
+            }
+
+
+            .associated-logo-arrow {
+
+                width: 34px;
+
+                height: 34px;
+
+                font-size: 25px;
+
+            }
+
+
+            .associated-logo-prev {
+
+                left: -5px;
+
+            }
+
+
+            .associated-logo-next {
+
+                right: -5px;
+
+            }
+
+        }
+
+
+        /* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+        @media (max-width: 430px) {
+
+            .associated-logo-section {
+
+                padding-left: 10px;
+
+                padding-right: 10px;
+
+            }
+
+
+            .associated-logo-heading h2 {
+
+                font-size: 27px;
+
+            }
+
+
+            .associated-logo-card {
+
+                flex: 0 0 78%;
+
+                height: 200px;
+
+            }
+
+
+            .associated-logo-image {
+
+                height: 138px;
+
+            }
+
+        }

@@ -1,0 +1,275 @@
+/* GLOBAL FONT - ALL CHARDHAM SECTIONS */
+.sacred-dhams,
+.sacred-dhams *,
+.destination-route,
+.destination-route *,
+.departure-section,
+.departure-section *,
+.journey-section,
+.journey-section *,
+.yatra-rules,
+.yatra-rules * {
+    font-family: "Times New Roman", serif !important;
+}
+
+.sacred-dhams,
+.sacred-dhams * {
+    box-sizing: border-box;
+}
+
+.sacred-dhams {
+    width: 100%;
+    padding: 45px 20px 55px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #eaf4f6 0%, transparent 55%),
+        #fff;
+    overflow: hidden;
+    font-family: "Times New Roman", serif;
+}
+
+.dhams-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.dhams-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.heading-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 10px;
+}
+
+.heading-top span {
+    width: 24px;
+    height: 1px;
+    background: #83a9ac;
+}
+
+.heading-top b {
+    color: #a68c70;
+    font-size: 25px;
+}
+
+.dhams-heading > p {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #438394;
+    margin: 0 0 8px;
+}
+
+.dhams-heading h2 {
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #123d48;
+    margin: 0;
+}
+
+.dhams-heading small {
+    font-size: clamp(24px, 2vw, 44px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: #123d48;
+    margin: 0;
+}
+
+.dhams-heading h2 span {
+    color: #c77b19;
+}
+
+.heading-line {
+    width: 85px;
+    height: 12px;
+    border-bottom: 3px solid #123d48;
+    border-radius: 50%;
+    transform: rotate(-3deg);
+    margin: 2px auto 0;
+}
+
+.dhams-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dham-box {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 350px;
+    border-radius: 19px;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid transparent;
+    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.dham-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.15);
+}
+
+.dham-image {
+    width: 100%;
+    height: 73%;
+    overflow: hidden;
+}
+
+.dham-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.dham-box:hover .dham-image img {
+    transform: scale(1.06);
+}
+
+.dham-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 132px;
+    text-align: center;
+    padding: 0 8px 13px;
+    background: linear-gradient(145deg, #fff, #f9f8f5);
+    clip-path: polygon(
+        0 18%,
+        50% 0,
+        100% 18%,
+        100% 100%,
+        0 100%
+    );
+}
+
+.dham-icon {
+    font-size: 25px;
+    margin-top: 13px;
+    margin-bottom: 3px;
+}
+
+.dham-content h3 {
+    font-size: 23px;
+    line-height: 1.2;
+    color: #163d49;
+    margin: 0 0 6px;
+}
+
+.dham-content p {
+    color: #29444e;
+    font-size: 12px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.yamunotri {
+    border-color: #ffae24;
+}
+
+.yamunotri .dham-icon {
+    color: #f39a19;
+}
+
+.gangotri {
+    border-color: #56b9f0;
+}
+
+.gangotri .dham-icon {
+    color: #43a5dd;
+}
+
+.kedarnath {
+    border-color: #c68af2;
+}
+
+.kedarnath .dham-icon {
+    color: #9655d2;
+}
+
+.badrinath {
+    border-color: #f0449c;
+}
+
+.badrinath .dham-icon {
+    color: #ed6545;
+}
+
+@media (max-width: 1024px) {
+    .dhams-container {
+        max-width: 850px;
+    }
+
+    .dhams-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .dham-box {
+        height: 350px;
+    }
+}
+
+@media (max-width: 550px) {
+    .sacred-dhams {
+        padding: 35px 12px 40px;
+    }
+
+    .dhams-heading {
+        margin-bottom: 28px;
+    }
+
+    .dhams-heading > p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .dhams-heading h2 {
+        font-size: 34px;
+    }
+
+    .dhams-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .dham-box {
+        height: 255px;
+        border-radius: 14px;
+    }
+
+    .dham-image {
+        height: 73%;
+    }
+
+    .dham-content {
+        min-height: 100px;
+        padding: 0 4px 9px;
+    }
+
+    .dham-icon {
+        font-size: 19px;
+        margin-top: 11px;
+    }
+
+    .dham-content h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+
+    .dham-content p {
+        font-size: 9px;
+    }
+}

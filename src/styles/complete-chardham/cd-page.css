@@ -1,0 +1,676 @@
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #292929;
+            line-height: 1.7
+        }
+
+        body.modal-open {
+            overflow: hidden
+        }
+
+        .cd-page {
+            --red: #bd252b;
+            --dark: #292929;
+            --light: #fff8f6;
+            --border: #eee
+        }
+
+        .cd-page img {
+            display: block;
+            width: 100%;
+            object-fit: cover
+        }
+
+        .cd-container {
+            width: min(1180px, 92%);
+            margin: auto
+        }
+
+        .cd-section {
+            padding: 65px 0
+        }
+
+        .cd-section-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 35px
+        }
+
+        .cd-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--red)
+        }
+
+        .cd-section h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            line-height: 1.3;
+            margin: 10px 0 14px;
+            font-weight: 700;
+            letter-spacing: -.5px
+        }
+
+        .cd-section-heading p {
+            color: #666
+        }
+
+        .cd-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .2s;
+            font-family: inherit
+        }
+
+        .cd-btn-primary {
+            background: var(--red);
+            color: white
+        }
+
+        .cd-btn-primary:hover {
+            background: #941b20;
+            transform: translateY(-1px)
+        }
+
+        .cd-btn-outline {
+            border: 1px solid var(--red);
+            color: var(--red);
+            background: white
+        }
+
+        .cd-dhams-section,
+        .cd-gallery-section {
+            background: #fff
+        }
+
+        .cd-dham-grid,
+        .cd-package-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px
+        }
+
+        .cd-dham-card,
+        .cd-package-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 6px 24px #00000008
+        }
+
+        .cd-card-image,
+        .cd-package-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .cd-card-image img,
+        .cd-package-image img {
+            height: 100%;
+            transition: transform .4s
+        }
+
+        .cd-dham-card:hover img,
+        .cd-package-card:hover img {
+            transform: scale(1.04)
+        }
+
+        .cd-card-number,
+        .cd-package-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--red);
+            color: white;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .cd-card-body,
+        .cd-package-content {
+            padding: 20px
+        }
+
+        .cd-card-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: 1px
+        }
+
+        .cd-card-body h3,
+        .cd-package-content h3 {
+            font-size: 20px;
+            margin: 7px 0;
+            font-weight: 700
+        }
+
+        .cd-card-body p,
+        .cd-package-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8
+        }
+
+        .cd-text-link {
+            color: var(--red);
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .cd-text-link:hover {
+            text-decoration: underline
+        }
+
+        .cd-packages-section {
+            background: var(--light)
+        }
+
+        .cd-package-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        .cd-package-card {
+            display: flex;
+            flex-direction: column
+        }
+
+        .cd-package-image {
+            height: 230px
+        }
+
+        .cd-package-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .cd-package-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #777
+        }
+
+        .cd-package-features {
+            padding-left: 20px;
+            font-size: 14px;
+            color: #555;
+            margin: 5px 0 20px
+        }
+
+        .cd-package-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--border)
+        }
+
+        .cd-package-bottom small {
+            display: block;
+            color: #777
+        }
+
+        .cd-package-bottom strong {
+            color: var(--red)
+        }
+
+        .cd-itinerary-layout {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 35px;
+            align-items: start
+        }
+
+        .cd-itinerary-list {
+            display: grid;
+            gap: 18px
+        }
+
+        .cd-itinerary-item {
+            display: flex;
+            gap: 18px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px
+        }
+
+        .cd-day {
+            flex-shrink: 0;
+            background: #fff0ee;
+            color: var(--red);
+            padding: 7px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            height: max-content
+        }
+
+        .cd-itinerary-item h3 {
+            font-size: 17px;
+            margin-bottom: 5px
+        }
+
+        .cd-itinerary-item p,
+        .cd-itinerary-note p {
+            font-size: 14px;
+            color: #666
+        }
+
+        .cd-itinerary-note {
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--light);
+            border: 1px solid var(--border)
+        }
+
+        .cd-itinerary-note img {
+            height: 230px
+        }
+
+        .cd-itinerary-note-body {
+            padding: 22px
+        }
+
+        .cd-itinerary-note h3 {
+            margin: 8px 0;
+            font-weight: 700
+        }
+
+        .cd-itinerary-note p {
+            margin-bottom: 18px
+        }
+
+        .cd-season-section {
+            background: #fff8f6
+        }
+
+        .cd-season-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .cd-season-layout p {
+            color: #666;
+            margin: 12px 0
+        }
+
+        .cd-season-card {
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px
+        }
+
+        .cd-season-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .cd-season-row strong {
+            font-size: 13px;
+            text-align: right
+        }
+
+        .cd-season-card>p {
+            font-size: 12px
+        }
+
+        .cd-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px
+        }
+
+        .cd-gallery-item {
+            position: relative;
+            border: 0;
+            padding: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #eee
+        }
+
+        .cd-gallery-item img {
+            height: 230px;
+            transition: transform .3s
+        }
+
+        .cd-gallery-item:hover img {
+            transform: scale(1.05)
+        }
+
+        .cd-gallery-item span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px 12px 12px;
+            color: white;
+            text-align: left;
+            font-weight: 700;
+            background: linear-gradient(transparent, #000b)
+        }
+
+        .cd-faq-section {
+            background: var(--light)
+        }
+
+        .cd-faq-list {
+            max-width: 850px;
+            margin: auto;
+            display: grid;
+            gap: 12px
+        }
+
+        .cd-faq-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 17px 20px
+        }
+
+        .cd-faq-item summary {
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .cd-faq-item p {
+            margin-top: 12px;
+            color: #666;
+            font-size: 14px
+        }
+
+        .cd-cta {
+            padding: 50px 0;
+            background: #9f1e24;
+            color: white;
+            text-align: center
+        }
+
+
+        .cd-footer-note {
+            text-align: center;
+            padding: 18px;
+            color: #777;
+            font-size: 12px
+        }
+
+        /* Booking popup */
+        .cd-booking-modal,
+        .cd-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: #0009
+        }
+
+        .cd-booking-modal.is-open,
+        .cd-lightbox.is-open {
+            display: flex
+        }
+
+        .cd-booking-box {
+            position: relative;
+            width: min(650px, 100%);
+            max-height: 92vh;
+            overflow: auto;
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 20px 60px #0004;
+            animation: cdPopupIn .22s ease
+        }
+
+        .cd-booking-header {
+            padding-right: 35px;
+            margin-bottom: 20px
+        }
+
+        .cd-booking-header h2 {
+            font-size: 26px;
+            color: var(--dark);
+            margin: 5px 0;
+            font-weight: 700
+        }
+
+        .cd-booking-header p {
+            font-size: 14px;
+            color: #666
+        }
+
+        .cd-booking-close,
+        .cd-lightbox-close {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: #f3f3f3;
+            font-size: 25px;
+            cursor: pointer
+        }
+
+        .cd-popup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px
+        }
+
+        .cd-popup-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .cd-popup-full {
+            grid-column: 1/-1
+        }
+
+        .cd-popup-field label {
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .cd-popup-field input,
+        .cd-popup-field select,
+        .cd-popup-field textarea {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            font: inherit;
+            font-size: 14px;
+            background: white
+        }
+
+        .cd-popup-field textarea {
+            min-height: 90px;
+            resize: vertical
+        }
+
+        .cd-popup-field input:focus,
+        .cd-popup-field select:focus,
+        .cd-popup-field textarea:focus {
+            outline: 2px solid #bd252b35;
+            border-color: var(--red)
+        }
+
+        .cd-popup-submit {
+            width: 100%;
+            margin-top: 18px
+        }
+
+        .cd-popup-note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 10px
+        }
+
+        .cd-form-status {
+            font-size: 13px;
+            color: var(--red);
+            margin-top: 12px;
+            overflow-wrap: anywhere
+        }
+
+        .cd-lightbox img {
+            max-width: min(1000px, 90vw);
+            max-height: 82vh;
+            width: auto;
+            border-radius: 8px
+        }
+
+        .cd-lightbox-close {
+            position: fixed;
+            right: 20px;
+            top: 20px
+        }
+
+        @keyframes cdPopupIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media(max-width:900px) {
+            .cd-dham-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .cd-package-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .cd-itinerary-layout,
+            .cd-season-layout {
+                grid-template-columns: 1fr
+            }
+
+            .cd-gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:560px) {
+            .cd-section {
+                padding: 45px 0
+            }
+
+            .cd-container {
+                width: 92%
+            }
+
+            .cd-dham-grid,
+            .cd-package-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cd-card-image,
+            .cd-package-image {
+                height: 230px
+            }
+
+            .cd-gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px
+            }
+
+            .cd-gallery-item img {
+                height: 150px
+            }
+
+            .cd-itinerary-item {
+                gap: 10px;
+                padding: 13px
+            }
+
+            .cd-day {
+                font-size: 10px;
+                padding: 6px
+            }
+
+            .cd-package-content {
+                padding: 17px
+            }
+
+            .cd-package-bottom {
+                align-items: flex-start
+            }
+
+            .cd-package-bottom .cd-btn {
+                padding: 10px 12px
+            }
+
+            .cd-booking-modal {
+                padding: 10px
+            }
+
+            .cd-booking-box {
+                padding: 23px 16px;
+                max-height: 94vh
+            }
+
+            .cd-popup-grid {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            .cd-popup-full {
+                grid-column: auto
+            }
+
+            .cd-booking-header h2 {
+                font-size: 23px
+            }
+
+            .cd-season-row {
+                font-size: 14px
+            }
+        }

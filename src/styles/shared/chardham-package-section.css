@@ -1,0 +1,762 @@
+        .chardham-package-section {
+            width: 100%;
+            padding: 10px 0;
+            background: #ffffff;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .chardham-package-section *,
+        .chardham-package-section *::before,
+        .chardham-package-section *::after {
+            box-sizing: border-box;
+        }
+
+
+        /* ==========================================
+   MAIN WRAPPER
+========================================== */
+
+        .chardham-package-wrapper {
+            width: 100%;
+            max-width: 1350px;
+            margin: 0 auto;
+
+            display: grid;
+            grid-template-columns: 355px 1fr;
+
+            gap: 20px;
+            align-items: stretch;
+        }
+
+
+        /* ==========================================
+   LEFT FEATURED SECTION
+========================================== */
+
+        .chardham-featured {
+            position: relative;
+
+            width: 100%;
+
+            /*
+       RIGHT SIDE HEIGHT:
+       Header approx 75px
+       Two rows of cards approx 169px each
+       Gap approx 16px
+
+       Total ≈ 430px
+    */
+
+            height: 430px;
+
+            border-radius: 10px;
+            overflow: hidden;
+
+            background: #111;
+        }
+
+
+        /* FEATURED IMAGE */
+
+        .chardham-featured img {
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            display: block;
+
+            transition: opacity 0.8s ease;
+        }
+
+
+        /* DARK OVERLAY */
+
+        .chardham-featured-overlay {
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(to top,
+                    rgba(0, 0, 0, 0.88) 0%,
+                    rgba(0, 0, 0, 0.45) 45%,
+                    rgba(0, 0, 0, 0.05) 100%);
+
+            z-index: 1;
+        }
+
+
+        /* FEATURED TEXT */
+
+        .chardham-featured-content {
+            position: absolute;
+
+            left: 26px;
+            right: 20px;
+            bottom: 25px;
+
+            z-index: 2;
+
+            color: #ffffff;
+        }
+
+
+        .chardham-small-title {
+            display: block;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            color: #ffd33d;
+
+            margin-bottom: 7px;
+        }
+
+
+        .chardham-featured-content h2 {
+            margin: 0 0 8px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 34px;
+            line-height: 0.98;
+
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .chardham-featured-content p {
+            margin: 0 0 14px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            color: #ffffff;
+        }
+
+
+        .chardham-badge {
+            display: inline-block;
+
+            padding: 7px 11px;
+
+            background: #ff1e25;
+
+            border-radius: 4px;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            color: #ffffff;
+        }
+
+
+        /* ==========================================
+   RIGHT PACKAGE AREA
+========================================== */
+
+        .chardham-packages {
+            width: 100%;
+
+            background: linear-gradient(135deg,
+                    #fff9f9,
+                    #fff1f1);
+
+            border-radius: 8px;
+
+            padding: 10px;
+
+            border: 1px solid #f2dede;
+
+            overflow: hidden;
+        }
+
+
+        /* ==========================================
+   PACKAGE HEADER
+========================================== */
+
+        .chardham-package-header {
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .chardham-package-header h2 {
+            margin: 0 0 5px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 29px;
+            line-height: 1.1;
+
+            font-weight: 700;
+
+            color: #111111;
+        }
+
+
+        .chardham-package-header p {
+            margin: 0;
+
+            font-size: 13px;
+
+            color: #444444;
+        }
+
+
+        /* VIEW ALL */
+
+        .chardham-view-all {
+            flex-shrink: 0;
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-width: 76px;
+            height: 35px;
+
+            padding: 0 12px;
+
+            border: 1px solid #ff1e25;
+
+            border-radius: 5px;
+
+            background: #ffffff;
+
+            color: #ff1e25;
+
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+
+        .chardham-view-all:hover {
+            background: #ff1e25;
+            color: #ffffff;
+        }
+
+
+        /* ==========================================
+   PACKAGE GRID
+========================================== */
+
+        .chardham-package-grid {
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+
+        /* ==========================================
+   PACKAGE CARD
+========================================== */
+
+        .chardham-card {
+            width: 100%;
+
+            background: #ffffff;
+
+            border-radius: 11px;
+
+            overflow: hidden;
+
+            border: 1px solid #e6e6e6;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.08);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .chardham-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 7px 18px rgba(0, 0, 0, 0.12);
+        }
+
+
+        /* ==========================================
+   CARD IMAGE
+========================================== */
+
+        .chardham-card-image {
+            position: relative;
+
+            width: 100%;
+
+            height: 112px;
+
+            overflow: hidden;
+
+            background: #ddd;
+        }
+
+
+        .chardham-card-image img {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            transition: transform 0.4s ease;
+        }
+
+
+        .chardham-card:hover .chardham-card-image img {
+            transform: scale(1.05);
+        }
+
+
+        /* ==========================================
+   CARD BOTTOM IMAGE INFO
+========================================== */
+
+        .chardham-card-info {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 0 7px;
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(to top,
+                    rgba(0, 0, 0, 0.85),
+                    rgba(0, 0, 0, 0.15));
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .chardham-code {
+            width: 27px;
+            height: 27px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #ff1e2d;
+
+            color: #ffffff;
+
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+
+        /* ==========================================
+   CARD CONTENT
+========================================== */
+
+        .chardham-card-content {
+            padding: 9px 9px 10px;
+        }
+
+
+        .chardham-card-content h3 {
+            margin: 0 0 7px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 14px;
+
+            line-height: 1.2;
+
+            font-weight: 700;
+
+            color: #111111;
+        }
+
+
+        .chardham-card-content p {
+            margin: 0;
+
+            font-size: 11px;
+
+            color: #666666;
+        }
+
+
+        .chardham-card-content strong {
+            margin-left: 4px;
+
+            color: #111111;
+
+            font-size: 12px;
+        }
+
+
+        /* ==========================================
+   TABLET
+========================================== */
+
+        @media (max-width: 1100px) {
+
+            .chardham-package-wrapper {
+                grid-template-columns: 300px 1fr;
+
+                gap: 15px;
+            }
+
+
+            .chardham-featured {
+                height: 430px;
+            }
+
+
+            .chardham-package-grid {
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 12px;
+            }
+
+
+            .chardham-card-image {
+                height: 115px;
+            }
+
+
+            .chardham-package-header h2 {
+                font-size: 24px;
+            }
+
+        }
+
+
+        /* ==========================================
+   MOBILE
+========================================== */
+
+        @media (max-width: 700px) {
+
+            .chardham-package-section {
+                padding: 10px;
+            }
+
+
+            .chardham-package-wrapper {
+                display: flex;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .chardham-featured {
+                width: 100%;
+
+                height: 450px;
+            }
+
+
+            .chardham-packages {
+                padding: 10px;
+            }
+
+
+            .chardham-package-header {
+                align-items: flex-start;
+            }
+
+
+            .chardham-package-header h2 {
+                font-size: 23px;
+            }
+
+
+            .chardham-package-header p {
+                font-size: 12px;
+
+                line-height: 1.4;
+            }
+
+
+            .chardham-package-grid {
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 12px;
+            }
+
+
+            .chardham-card-image {
+                height: 125px;
+            }
+
+
+            .chardham-featured-content {
+                left: 20px;
+                bottom: 22px;
+            }
+
+
+            .chardham-featured-content h2 {
+                font-size: 31px;
+            }
+
+        }
+
+
+        /* ==========================================
+   SMALL MOBILE
+========================================== */
+
+        @media (max-width: 450px) {
+
+            .chardham-featured {
+                height: 400px;
+            }
+
+
+            .chardham-package-header {
+                flex-direction: column;
+            }
+
+
+            .chardham-view-all {
+                align-self: flex-start;
+            }
+
+
+            .chardham-package-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .chardham-card-image {
+                height: 160px;
+            }
+
+
+            .chardham-featured-content h2 {
+                font-size: 29px;
+            }
+
+        }
+
+
+        /* =========================================
+   CHAR DHAM PACKAGE RESPONSIVE FIX
+========================================= */
+
+        .chardham-package-section,
+        .chardham-package-section * {
+            box-sizing: border-box;
+        }
+
+        .chardham-package-section {
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .chardham-package-wrapper {
+            width: 100%;
+            max-width: 1350px;
+            margin: 0 auto;
+        }
+
+        .chardham-packages,
+        .chardham-package-grid,
+        .chardham-card {
+            min-width: 0;
+        }
+
+
+        /* TABLET */
+        @media (max-width: 1100px) {
+
+            .chardham-package-section {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .chardham-package-wrapper {
+                grid-template-columns: 300px minmax(0, 1fr);
+                gap: 15px;
+            }
+
+            .chardham-package-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+        }
+
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+
+            .chardham-package-section {
+                width: 100%;
+                max-width: 100vw;
+                padding: 10px 12px;
+                overflow: hidden;
+            }
+
+            .chardham-package-wrapper {
+                width: 100%;
+                max-width: 100%;
+
+                display: flex;
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            /* FEATURED IMAGE */
+            .chardham-featured {
+                width: 100%;
+                max-width: 100%;
+                height: 430px;
+            }
+
+            .chardham-featured img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            /* PACKAGE AREA */
+            .chardham-packages {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                padding: 12px;
+                overflow: hidden;
+            }
+
+            .chardham-package-grid {
+                width: 100%;
+                max-width: 100%;
+
+                /* ONE PACKAGE PER ROW */
+                grid-template-columns: minmax(0, 1fr);
+
+                gap: 14px;
+            }
+
+            .chardham-card {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                overflow: hidden;
+            }
+
+            .chardham-card-image {
+                width: 100%;
+                height: 180px;
+            }
+
+            .chardham-card-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .chardham-card-content {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .chardham-card-content h3 {
+                font-size: 17px;
+                line-height: 1.3;
+                overflow-wrap: break-word;
+            }
+        }
+
+
+        /* SMALL MOBILE */
+        @media (max-width: 450px) {
+
+            .chardham-package-section {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .chardham-featured {
+                height: 380px;
+            }
+
+            .chardham-featured-content h2 {
+                font-size: 27px;
+            }
+
+            .chardham-card-image {
+                height: 175px;
+            }
+        }
+
+
+        /* VERY SMALL MOBILE */
+        @media (max-width: 360px) {
+
+            .chardham-featured {
+                height: 350px;
+            }
+
+            .chardham-featured-content h2 {
+                font-size: 25px;
+            }
+
+            .chardham-card-image {
+                height: 160px;
+            }
+        }

@@ -1,0 +1,297 @@
+/* PREMIUM DUBAI DEPARTURE SECTION */
+
+.departure-section {
+    padding: 90px 20px;
+    background: linear-gradient(180deg, #f8f6f0, #ffffff);
+    position: relative;
+    overflow: hidden;
+}
+
+.departure-container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* HEADING */
+
+.departure-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.departure-subtitle {
+    color: #b18a42;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.departure-heading h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    color: #142c40;
+    margin: 13px 0;
+    font-weight: 800;
+}
+
+.departure-heading h2 strong {
+    color: #b18a42;
+}
+
+.departure-heading p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* HIGHLIGHT */
+
+.departure-highlight {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 30px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #142c40, #204e66);
+    color: white;
+    box-shadow: 0 12px 30px rgba(20,44,64,.14);
+}
+
+.highlight-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #c39b50;
+    font-size: 25px;
+}
+
+.departure-highlight h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.departure-highlight p {
+    margin: 0;
+    font-size: 13px;
+    color: #dce5ea;
+    line-height: 1.6;
+}
+
+.highlight-tag {
+    margin-left: auto;
+    white-space: nowrap;
+    color: #f0cb7c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* DEPARTURE CARD */
+
+.departure-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #eee5d4;
+    box-shadow: 0 15px 45px rgba(25,40,55,.07);
+}
+
+.departure-card-heading {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    background: #142c40;
+    color: #e9c477;
+    padding: 20px 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.departure-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    padding: 16px 30px;
+    border-bottom: 1px solid #f0eee9;
+    transition: .3s ease;
+}
+
+.departure-row:last-child {
+    border-bottom: none;
+}
+
+.departure-row:hover {
+    background: #fcf9f2;
+    padding-left: 36px;
+}
+
+.month-name {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #20394c;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.month-number {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f5eedf;
+    color: #a77d37;
+    font-size: 12px;
+}
+
+.departure-dates {
+    display: flex;
+    align-items: center;
+}
+
+.date-request {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #f5f1e7;
+    color: #94702f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.date-request::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #b18a42;
+    border-radius: 50%;
+    margin-right: 9px;
+}
+
+/* FOOTER */
+
+.departure-footer {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 30px;
+    margin-top: 28px;
+    border: 1px solid #eadfc9;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.departure-footer-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f4ead5;
+    color: #a77d37;
+    font-size: 23px;
+}
+
+.departure-footer h3 {
+    margin: 0 0 6px;
+    color: #193449;
+    font-size: 17px;
+}
+
+.departure-footer p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .departure-section {
+        padding: 60px 14px;
+    }
+
+    .departure-heading {
+        margin-bottom: 28px;
+    }
+
+    .departure-highlight {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .highlight-icon {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        font-size: 20px;
+    }
+
+    .departure-highlight h3 {
+        font-size: 15px;
+    }
+
+    .departure-highlight p {
+        font-size: 11px;
+    }
+
+    .highlight-tag {
+        display: none;
+    }
+
+    .departure-card-heading {
+        padding: 16px 14px;
+        grid-template-columns: 1fr 1fr;
+        font-size: 10px;
+        letter-spacing: .7px;
+    }
+
+    .departure-row {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .departure-row:hover {
+        padding-left: 14px;
+    }
+
+    .month-name {
+        gap: 9px;
+        font-size: 11px;
+    }
+
+    .month-number {
+        width: 29px;
+        height: 29px;
+        font-size: 10px;
+    }
+
+    .date-request {
+        font-size: 10px;
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+
+    .departure-footer {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .departure-footer h3 {
+        font-size: 15px;
+    }
+
+    .departure-footer p {
+        font-size: 11px;
+    }
+}
