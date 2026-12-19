@@ -28,13 +28,7 @@ export default function PartnersSection() {
       image: resolveCmsMedia(item.image),
     }));
 
-  const cards =
-    realCmsCerts.length > 0
-      ? [
-          ...realCmsCerts,
-          ...FALLBACK_CERTIFICATIONS.filter((f) => f.image !== '/certifications/certificate8.jpg'),
-        ]
-      : FALLBACK_CERTIFICATIONS;
+  const cards = realCmsCerts.length > 0 ? realCmsCerts : FALLBACK_CERTIFICATIONS;
 
   const renderGroup = (prefix) =>
     cards.map((card, idx) => (
