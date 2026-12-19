@@ -1131,3 +1131,26 @@
                 }
 
             }
+
+/* MOBILE REVIEW SLIDER SAFETY */
+@media (max-width: 768px) {
+    .premium-reviews {
+        overflow-x: clip;
+    }
+
+    .review-slider-area {
+        max-width: 100%;
+        touch-action: pan-y;
+    }
+
+    .premium-review-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .premium-review-dots {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

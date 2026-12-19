@@ -822,3 +822,29 @@
             font-weight: 600;
             line-height: 1.3;
         }
+
+/* MOBILE TOUCH SLIDER ENHANCEMENTS */
+@media (max-width: 768px) {
+    .associated-logo-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+        scrollbar-width: none;
+    }
+
+    .associated-logo-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .associated-logo-card {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
+
+    .associated-logo-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+    }
+}

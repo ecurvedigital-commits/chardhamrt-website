@@ -407,6 +407,8 @@
                 scroll-behavior: smooth;
 
                 scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                touch-action: pan-x pan-y;
 
                 scrollbar-width: none;
 
@@ -457,15 +459,15 @@
 
         @media (max-width: 480px) {
 
-            .kesari-story {
+            .Chardham-story {
                 padding: 38px 10px 36px;
             }
 
-            .kesari-story-heading h2 {
+            .Chardham-story-heading h2 {
                 font-size: 21px;
             }
 
-            .kesari-story-heading p {
+            .Chardham-story-heading p {
                 font-size: 12px;
             }
 
@@ -490,7 +492,7 @@
 
         @media (max-width: 360px) {
 
-            .kesari-story {
+            .Chardham-story {
                 padding-left: 8px;
                 padding-right: 8px;
             }
