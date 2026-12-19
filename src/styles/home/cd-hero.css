@@ -13,7 +13,7 @@
             width: 100%;
             height: auto;
             min-height: 0;
-            max-height: none;
+            max-height: calc(100vh - 120px);
             aspect-ratio: 16 / 9;
             overflow: hidden;
             display: flex;
@@ -132,7 +132,7 @@
             .cd-hero {
                 height: auto;
                 min-height: 0;
-                max-height: none;
+                max-height: calc(100svh - 62px);
                 aspect-ratio: 9 / 16;
             }
 
@@ -168,7 +168,7 @@
             .cd-hero {
                 height: auto;
                 min-height: 0;
-                max-height: none;
+                max-height: calc(100svh - 58px);
                 aspect-ratio: 9 / 16;
             }
 

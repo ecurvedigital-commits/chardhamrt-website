@@ -921,9 +921,19 @@ input {
         padding-bottom: 4px !important;
     }
 
+    .main-header .logo {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
     .main-header .logo img {
-        max-height: 46px;
+        height: 48px;
+        max-height: 48px;
         width: auto;
+        max-width: 145px;
+        object-fit: contain;
+        display: block;
     }
 
     .navbar {
