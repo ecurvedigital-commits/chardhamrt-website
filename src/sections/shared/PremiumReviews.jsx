@@ -61,6 +61,8 @@ const DEFAULT_REVIEWS = [
   },
 ];
 
+const GOOGLE_REVIEWS_URL = 'https://share.google/k8h8QwBqwSySMCrAz';
+
 /* Converted from <section class="premium-reviews"> — synced with CMS Testimonials */
 export default function PremiumReviews() {
   const cms = useCmsHome();
@@ -121,8 +123,15 @@ export default function PremiumReviews() {
                 'Every journey carries a story. Read what our travellers experienced during their Char Dham pilgrimage.'}
             </p>
           </div>
-          {/* GOOGLE RATING */}
-          <div className="google-review-card">
+          {/* GOOGLE RATING — links directly to Google Reviews */}
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="google-review-card"
+            style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
+            aria-label="Open Google Reviews"
+          >
             <div className="google-icon">G</div>
             <div className="google-review-content">
               <div className="google-title">{summary?.source || 'Google Reviews'}</div>
@@ -131,10 +140,10 @@ export default function PremiumReviews() {
                 <div className="google-stars">★★★★★</div>
               </div>
               <span className="google-caption">
-                {summary?.totalReviews ? `${summary.totalReviews}+ reviews` : 'Traveller experiences'}
+                {summary?.totalReviews ? `${summary.totalReviews}+ reviews` : 'Traveller experiences'} · View on Google ↗
               </span>
             </div>
-          </div>
+          </a>
         </div>
         {/* REVIEWS CONTENT */}
         <div className="reviews-layout">
@@ -255,6 +264,28 @@ export default function PremiumReviews() {
                   {' '}
                 </button>
               ))}
+            </div>
+            <div style={{ textAlign: 'center', marginTop: '20px' }}>
+              <a
+                href={GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '11px 22px',
+                  borderRadius: '999px',
+                  background: '#1a73e8',
+                  color: '#ffffff',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  boxShadow: '0 6px 18px rgba(26, 115, 232, 0.25)',
+                }}
+              >
+                <span>G</span> View All Live Google Reviews ↗
+              </a>
             </div>
           </div>
         </div>

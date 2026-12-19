@@ -35,7 +35,7 @@ export default function Header({ nav = 'packages' }) {
           <span className="topbar-divider">|</span>{' '}
           <NavAnchor to="/keder_badri.html"> Do Dham </NavAnchor>{' '}
           <span className="topbar-divider">|</span>{' '}
-          <a href="reviews.html"> Traveller Reviews </a>{' '}
+          <NavAnchor to="/reviews"> Traveller Reviews </NavAnchor>{' '}
           <span className="topbar-divider">|</span>{' '}
           <a href={`tel:${phone}`} className="phone-number">
             {' '}

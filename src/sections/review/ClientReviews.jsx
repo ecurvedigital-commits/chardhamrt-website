@@ -36,7 +36,26 @@ export default function ClientReviews() {
             <h3>Every Journey Has a Story</h3>
             <p>Discover experiences from the sacred Himalayan pilgrimage.</p>
           </div>
-          <div className="intro-count"><strong>25</strong> <span>Traveller Stories</span></div>
+          <a
+            href="https://share.google/k8h8QwBqwSySMCrAz"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 18px',
+              borderRadius: '999px',
+              background: '#1a73e8',
+              color: '#ffffff',
+              fontSize: '13px',
+              fontWeight: 700,
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            G Live Google Reviews ↗
+          </a>
         </div>
         <div className="reviews-filters" role="group" aria-label="Filter traveller reviews">
           {FILTERS.map(({ filter, label }) => (
