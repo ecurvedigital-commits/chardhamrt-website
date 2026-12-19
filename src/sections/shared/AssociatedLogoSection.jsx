@@ -166,15 +166,33 @@ export default function AssociatedLogoSection() {
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
-            {loopPartners.map((partner, idx) => (
-              <div className="associated-logo-card" key={`${partner.name}-${idx}`}>
-                <PartnerVisual partner={partner} />
-                <div className="associated-logo-name">
-                  <h3>{partner.name}</h3>
-                  <span>{partner.subtitle}</span>
+            {loopPartners.map((partner, idx) => {
+              const cardContent = (
+                <>
+                  <PartnerVisual partner={partner} />
+                  <div className="associated-logo-name">
+                    <h3>{partner.name}</h3>
+                    <span>{partner.subtitle}</span>
+                  </div>
+                </>
+              );
+              return partner.link ? (
+                <a
+                  className="associated-logo-card"
+                  key={`${partner.name}-${idx}`}
+                  href={partner.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  {cardContent}
+                </a>
+              ) : (
+                <div className="associated-logo-card" key={`${partner.name}-${idx}`}>
+                  {cardContent}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <button
             type="button"
