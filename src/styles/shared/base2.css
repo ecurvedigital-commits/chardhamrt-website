@@ -1067,10 +1067,10 @@ input {
 .brochure-card {
     border: 1px solid #e6e9ef;
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 13px 14px;
     background: #ffffff;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
     gap: 10px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
