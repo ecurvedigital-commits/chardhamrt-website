@@ -277,13 +277,16 @@ input {
     border-bottom: 1px solid #f0dddd;
     display: flex;
     align-items: stretch;
-    padding-left: 21px;
+    padding-left: 10px;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .nav-menu {
     display: flex;
     align-items: stretch;
     height: 100%;
+    min-width: 0;
 }
 
 .nav-item {
@@ -297,10 +300,10 @@ input {
     height: 100%;
     display: flex;
     align-items: center;
-    padding: 0 14px;
+    padding: 0 8px;
     color: #333;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
     transition: .25s;
@@ -312,7 +315,7 @@ input {
 }
 
 .nav-arrow {
-    margin-left: 6px;
+    margin-left: 4px;
     width: 0;
     height: 0;
     border-left: 4px solid transparent;
@@ -386,17 +389,18 @@ input {
 
 .book-expert {
     margin-left: auto;
-    min-width: 155px;
+    min-width: auto;
     height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 20px;
+    padding: 0 14px;
     background: linear-gradient(135deg,#d32f2f,#b71c1c);
     color: #fff;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 700;
+    white-space: nowrap;
     transition: .3s;
     position: relative;
     overflow: hidden;
@@ -651,20 +655,38 @@ input {
 
 .download-brochure-btn {
     height: 44px;
-    padding: 0 16px;
+    padding: 0 12px;
     border: none;
     border-left: 1px solid #f0dddd;
     background: #fff1ec;
     color: #c62828;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.25px;
     cursor: pointer;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: background 0.2s ease, color 0.2s ease;
+}
+
+@media (min-width: 1400px) {
+    .navbar {
+        padding-left: 20px;
+    }
+    .nav-link {
+        padding: 0 13px;
+        font-size: 12px;
+    }
+    .download-brochure-btn {
+        padding: 0 16px;
+        font-size: 12px;
+    }
+    .book-expert {
+        padding: 0 20px;
+        font-size: 12.5px;
+    }
 }
 
 .download-brochure-btn:hover {
