@@ -37,7 +37,7 @@ export default function ClientReviews() {
             <p>Discover experiences from the sacred Himalayan pilgrimage.</p>
           </div>
           <a
-            href="https://share.google/k8h8QwBqwSySMCrAz"
+            href="https://www.google.com/search?kgmid=/g/11c5blj6bx&hl=en-IN&q=Raghuvanshi+Tours+%26+Travels#lrd=0x390947001236908b:0x5e40fa37ffed5f6e,1,,,,"
             target="_blank"
             rel="noopener noreferrer"
             style={{

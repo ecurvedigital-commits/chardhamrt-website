@@ -4,64 +4,23 @@ import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHom
 
 const DEFAULT_REVIEWS = [
   {
-    name: 'Rajesh Sharma',
-    city: 'Delhi, India',
-    avatar: 'https://plus.unsplash.com/premium_photo-1682096592504-5bc960bea6d7?w=500&auto=format&fit=crop&q=60',
-    source: 'Google',
+    name: 'Hitesh Tanna',
+    city: 'Google Reviewer',
+    avatar: '',
+    source: 'Google Reviews',
     rating: 5,
-    timeAgo: '2 weeks ago',
-    packageTaken: 'Char Dham Yatra · 8 Days',
-    reviewTitle: 'A beautifully organised pilgrimage experience',
+    timeAgo: '2 years ago',
+    packageTaken: 'Char Dham Yatra',
+    reviewTitle: 'Comfortable and memorable Char Dham journey',
     reviewBody:
-      'The entire Char Dham journey was managed very smoothly. The team was helpful throughout the trip, the hotels were comfortable and the travel arrangements were well organised.',
+      'We appreciate Gautambhai and Rajubhai of RTT for making our spiritual journey of chardham really very exiting, comfortable and memorable. We appreciate their arrangements of all the hotels stay very comfortable, neat and clean.',
     verified: true,
     destinationTag: 'Char Dham',
   },
-  {
-    name: 'Anita Verma',
-    city: 'Mumbai, India',
-    avatar: 'https://images.unsplash.com/photo-1758599543125-0a927f1d7a3b?w=500&auto=format&fit=crop&q=60',
-    source: 'Google',
-    rating: 5,
-    timeAgo: '1 month ago',
-    packageTaken: 'Do Dham Yatra · 5 Days',
-    reviewTitle: 'Very helpful team for senior citizens',
-    reviewBody:
-      'We travelled with our parents and were initially worried about the journey. The team guided us properly and helped us at every stage.',
-    verified: true,
-    destinationTag: 'Kedarnath · Badrinath',
-  },
-  {
-    name: 'Amit Kapoor',
-    city: 'Bengaluru, India',
-    avatar: 'https://images.unsplash.com/photo-1599475735868-a8924c458792?w=500&auto=format&fit=crop&q=60',
-    source: 'Google',
-    rating: 5,
-    timeAgo: '2 months ago',
-    packageTaken: 'Kedarnath Helicopter · 2 Days',
-    reviewTitle: 'Excellent helicopter travel experience',
-    reviewBody:
-      'Our Kedarnath helicopter trip was handled professionally. The team shared all the required information beforehand and kept us updated about the journey.',
-    verified: true,
-    destinationTag: 'Kedarnath Dham',
-  },
-  {
-    name: 'Neha Agarwal',
-    city: 'Jaipur, India',
-    avatar: 'https://plus.unsplash.com/premium_photo-1681494630816-6711406f51f5?w=500&auto=format&fit=crop&q=60',
-    source: 'Google',
-    rating: 5,
-    timeAgo: '3 months ago',
-    packageTaken: 'Family Char Dham · 9 Days',
-    reviewTitle: 'A memorable family spiritual journey',
-    reviewBody:
-      'From hotel arrangements to transportation, everything was planned properly. Our family enjoyed the journey and the team remained available whenever we needed assistance.',
-    verified: true,
-    destinationTag: 'Char Dham Yatra',
-  },
 ];
 
-const GOOGLE_REVIEWS_URL = 'https://share.google/k8h8QwBqwSySMCrAz';
+const GOOGLE_REVIEWS_URL =
+  'https://www.google.com/search?kgmid=/g/11c5blj6bx&hl=en-IN&q=Raghuvanshi+Tours+%26+Travels#lrd=0x390947001236908b:0x5e40fa37ffed5f6e,1,,,,';
 
 /* Converted from <section class="premium-reviews"> — synced with CMS Testimonials */
 export default function PremiumReviews() {
@@ -73,9 +32,7 @@ export default function PremiumReviews() {
       ? section.reviews.map((r, idx) => ({
           name: r.name,
           city: r.city || '',
-          avatar: isRealCmsMedia(r.avatar)
-            ? resolveCmsMedia(r.avatar)
-            : DEFAULT_REVIEWS[idx % DEFAULT_REVIEWS.length].avatar,
+          avatar: isRealCmsMedia(r.avatar) ? resolveCmsMedia(r.avatar) : '',
           source: r.source || 'Google',
           rating: Number(r.rating) || 5,
           timeAgo: r.timeAgo || '',
@@ -136,11 +93,11 @@ export default function PremiumReviews() {
             <div className="google-review-content">
               <div className="google-title">{summary?.source || 'Google Reviews'}</div>
               <div className="google-rating-row">
-                <strong>{summary?.overall ?? '4.9'}</strong>
+                <strong>{summary?.overall ?? '4.6'}</strong>
                 <div className="google-stars">★★★★★</div>
               </div>
               <span className="google-caption">
-                {summary?.totalReviews ? `${summary.totalReviews}+ reviews` : 'Traveller experiences'} · View on Google ↗
+                {summary?.totalReviews ? `${summary.totalReviews} reviews` : '152 reviews'} · View on Google ↗
               </span>
             </div>
           </a>
@@ -150,7 +107,7 @@ export default function PremiumReviews() {
           <aside className="rating-panel">
             <div className="rating-panel-inner">
               <span className="rating-label">Overall Experience</span>
-              <div className="rating-number">{summary?.overall ?? '4.9'}</div>
+              <div className="rating-number">{summary?.overall ?? '4.6'}</div>
               <div className="rating-stars">★★★★★</div>
               <p className="rating-description">
                 Traveller feedback reflects our focus on comfortable, organised and memorable pilgrimage experiences.
@@ -185,14 +142,16 @@ export default function PremiumReviews() {
 
           {/* REVIEW SLIDER */}
           <div className="review-slider-area">
-            <button
-              className="premium-review-arrow review-left"
-              id="reviewPrev"
-              aria-label="Previous review"
-              onClick={slider.prev}
-            >
-              <span>←</span>
-            </button>
+            {reviews.length > 1 && (
+              <button
+                className="premium-review-arrow review-left"
+                id="reviewPrev"
+                aria-label="Previous review"
+                onClick={slider.prev}
+              >
+                <span>←</span>
+              </button>
+            )}
             <div
               className="premium-review-slider"
               id="reviewSlider"
@@ -208,7 +167,26 @@ export default function PremiumReviews() {
                   <div className="review-top">
                     <div className="review-user">
                       <div className="review-avatar-wrap">
-                        <img src={review.avatar} alt={review.name} />
+                        {review.avatar ? (
+                          <img src={review.avatar} alt={review.name} />
+                        ) : (
+                          <div
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              borderRadius: '50%',
+                              background: '#ea580c',
+                              color: '#fff',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontWeight: 700,
+                              fontSize: '18px',
+                            }}
+                          >
+                            {(review.name || 'G').trim().charAt(0).toUpperCase()}
+                          </div>
+                        )}
                         {review.verified && <span className="avatar-check">✓</span>}
                       </div>
                       <div className="review-user-info">
@@ -245,26 +223,30 @@ export default function PremiumReviews() {
                 </article>
               ))}
             </div>
-            <button
-              className="premium-review-arrow review-right"
-              id="reviewNext"
-              aria-label="Next review"
-              onClick={slider.next}
-            >
-              <span>→</span>
-            </button>
-            <div className="premium-review-dots">
-              {reviews.map((_, index) => (
+            {reviews.length > 1 && (
+              <>
                 <button
-                  key={index}
-                  className={index === slider.current ? 'premium-dot active' : 'premium-dot'}
-                  data-index={index}
-                  onClick={() => slider.goTo(index)}
+                  className="premium-review-arrow review-right"
+                  id="reviewNext"
+                  aria-label="Next review"
+                  onClick={slider.next}
                 >
-                  {' '}
+                  <span>→</span>
                 </button>
-              ))}
-            </div>
+                <div className="premium-review-dots">
+                  {reviews.map((_, index) => (
+                    <button
+                      key={index}
+                      className={index === slider.current ? 'premium-dot active' : 'premium-dot'}
+                      data-index={index}
+                      onClick={() => slider.goTo(index)}
+                    >
+                      {' '}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
             <div style={{ textAlign: 'center', marginTop: '20px' }}>
               <a
                 href={GOOGLE_REVIEWS_URL}
