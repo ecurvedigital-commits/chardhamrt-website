@@ -2,24 +2,13 @@
 import { useMemo, useState } from 'react';
 import { useAutoSlider, useSwipe } from '../../hooks/useAutoSlider.js';
 import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
+import {
+  GOOGLE_RATING,
+  GOOGLE_TOTAL_REVIEWS,
+  REAL_GOOGLE_REVIEWS,
+} from '../../data/googleReviews.js';
 
-const DEFAULT_REVIEWS = [
-  {
-    name: 'Hitesh Tanna',
-    city: 'Google Reviewer',
-    avatar: '',
-    source: 'Google Reviews',
-    rating: 5,
-    timeAgo: '2 years ago',
-    packageTaken: 'Char Dham Yatra',
-    reviewTitle: 'Comfortable and memorable Char Dham journey',
-    reviewBody:
-      'We appreciate Gautambhai and Rajubhai of RTT for making our spiritual journey of chardham really very exiting, comfortable and memorable. We appreciate their arrangements of all the hotels stay very comfortable, neat and clean.',
-    verified: true,
-    destinationTag: 'Chardham Yatra',
-    order: 0,
-  },
-];
+const DEFAULT_REVIEWS = REAL_GOOGLE_REVIEWS;
 
 const GOOGLE_REVIEWS_URL =
   'https://www.google.com/search?kgmid=/g/11c5blj6bx&hl=en-IN&q=Raghuvanshi+Tours+%26+Travels#lrd=0x390947001236908b:0x5e40fa37ffed5f6e,1,,,,';
@@ -151,11 +140,11 @@ export default function PremiumReviews() {
             <div className="google-review-content">
               <div className="google-title">{summary?.source || 'Google Reviews'}</div>
               <div className="google-rating-row">
-                <strong>{summary?.overall ?? '4.6'}</strong>
+                <strong>{summary?.overall ?? GOOGLE_RATING}</strong>
                 <div className="google-stars">★★★★★</div>
               </div>
               <span className="google-caption">
-                {summary?.totalReviews ? `${summary.totalReviews} reviews` : '152 reviews'} · View on Google ↗
+                {summary?.totalReviews ?? GOOGLE_TOTAL_REVIEWS} reviews · View on Google ↗
               </span>
             </div>
           </a>
@@ -231,7 +220,7 @@ export default function PremiumReviews() {
           <aside className="rating-panel">
             <div className="rating-panel-inner">
               <span className="rating-label">Overall Experience</span>
-              <div className="rating-number">{summary?.overall ?? '4.6'}</div>
+              <div className="rating-number">{summary?.overall ?? GOOGLE_RATING}</div>
               <div className="rating-stars">★★★★★</div>
               <p className="rating-description">
                 Traveller feedback reflects our focus on comfortable, organised and memorable pilgrimage experiences.
