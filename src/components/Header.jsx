@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import NavAnchor from './NavAnchor.jsx';
 import BrochureModal from './BrochureModal.jsx';
 import { NAVIGATION, SEARCH_SUGGESTIONS, FEATURED_TOURS } from '../data/navigation.jsx';
+import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../cms/useCmsHome.js';
 
 /*
  * Site header: top bar, logo, search, featured categories, desktop navigation
@@ -10,6 +11,10 @@ import { NAVIGATION, SEARCH_SUGGESTIONS, FEATURED_TOURS } from '../data/navigati
  */
 export default function Header({ nav = 'packages' }) {
   const { logoTo, menu, mobile } = NAVIGATION[nav];
+  const cms = useCmsHome();
+  const settings = cms?.siteSettings;
+  const phone = settings?.phone || '+917500311774';
+  const logoSrc = isRealCmsMedia(settings?.logo) ? resolveCmsMedia(settings.logo) : '/images/LOGO - 2.png';
   const [menuOpen, setMenuOpen] = useState(false);
   const [brochureOpen, setBrochureOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -30,17 +35,22 @@ export default function Header({ nav = 'packages' }) {
           <span className="topbar-divider">|</span>{' '}
           <a href="reviews.html"> Traveller Reviews </a>{' '}
           <span className="topbar-divider">|</span>{' '}
-          <a href="tel:++917500311774" className="phone-number">
+          <a href={`tel:${phone}`} className="phone-number">
             {' '}
             <svg className="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3 a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91 a16 16 0 0 0 6 6l1.27-1.27 a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 A2 2 0 0 1 22 16.92z" />
             </svg>{' '}
-            +917500311774{' '}
+            {phone}{' '}
           </a>
         </div>
       </div>
 
-      <MainHeader logoTo={logoTo} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((open) => !open)} />
+      <MainHeader
+        logoTo={logoTo}
+        logoSrc={logoSrc}
+        menuOpen={menuOpen}
+        onToggleMenu={() => setMenuOpen((open) => !open)}
+      />
 
       {/* DESKTOP NAVIGATION */}
       <nav className="navbar">
@@ -78,12 +88,12 @@ export default function Header({ nav = 'packages' }) {
   );
 }
 
-function MainHeader({ logoTo, menuOpen, onToggleMenu }) {
+function MainHeader({ logoTo, logoSrc = '/images/LOGO - 2.png', menuOpen, onToggleMenu }) {
   return (
     <div className="main-header">
       {/* LOGO */}
       <NavAnchor to={logoTo === '/' ? '/' : undefined} href={logoTo === '/' ? undefined : logoTo} className="logo">
-        {' '}<img src="/images/LOGO - 2.png" alt="Char Dham Yatra Logo" />{' '}
+        {' '}<img src={logoSrc} alt="Char Dham Yatra Logo" />{' '}
       </NavAnchor>{' '}
 
       <SearchBox />

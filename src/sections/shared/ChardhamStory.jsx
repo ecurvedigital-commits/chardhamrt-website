@@ -1,5 +1,6 @@
-// @manual — hand-converted (behaviour of the original story slider <script>)
-import { useEffect, useRef, useState } from 'react';
+// @manual — hand-converted (behaviour of the original story slider <script>) + synced with CMS Our Story
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
 
 const STORY_PHOTOS = {
   kedarnath: [
@@ -24,7 +25,14 @@ const STORY_PHOTOS = {
   ],
 };
 
-const CATEGORIES = [
+const ALL_FALLBACK_PHOTOS = [
+  ...STORY_PHOTOS.kedarnath,
+  ...STORY_PHOTOS.badrinath,
+  ...STORY_PHOTOS.gangotri,
+  ...STORY_PHOTOS.yamunotri,
+];
+
+const DEFAULT_CATEGORIES = [
   { id: 'all', label: 'All' },
   { id: 'chardham', label: 'Char Dham' },
   { id: 'dodham', label: 'Do Dham' },
@@ -34,29 +42,63 @@ const CATEGORIES = [
   { id: 'yamunotri', label: 'Yamunotri' },
 ];
 
-function photosFor(category) {
-  const { kedarnath, badrinath, gangotri, yamunotri } = STORY_PHOTOS;
-  if (category === 'all' || category === 'chardham') return [...kedarnath, ...badrinath, ...gangotri, ...yamunotri];
-  if (category === 'dodham') return [...kedarnath, ...badrinath];
-  return STORY_PHOTOS[category] || [];
+const normalize = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+function fallbackPhotosFor(catId) {
+  if (catId === 'all' || catId === 'chardham') return ALL_FALLBACK_PHOTOS;
+  if (catId === 'dodham') return [...STORY_PHOTOS.kedarnath, ...STORY_PHOTOS.badrinath];
+  return STORY_PHOTOS[catId] || [];
 }
 
 const PHOTO_GAP = 16;
 
 /* "Our Story For Chardham": category chips + horizontally scrolling photo strip. */
 export default function ChardhamStory() {
+  const cms = useCmsHome();
+  const story = cms?.storySection;
+
   const [category, setCategory] = useState('all');
-  const [failed, setFailed] = useState(() => new Set()); // images that could not load are hidden
+  const [failed, setFailed] = useState(() => new Set());
   const categoryScrollRef = useRef(null);
   const sliderRef = useRef(null);
 
-  // a new category starts at the first photo
+  const categories = useMemo(() => {
+    if (Array.isArray(story?.filterTabs) && story.filterTabs.length > 0) {
+      return story.filterTabs.map((label) => ({
+        id: normalize(label) || 'all',
+        label,
+      }));
+    }
+    return DEFAULT_CATEGORIES;
+  }, [story]);
+
+  const photos = useMemo(() => {
+    const cmsItems = (story?.items || [])
+      .filter((item) => isRealCmsMedia(item.mediaUrl))
+      .map((item) => ({
+        title: item.caption || item.category || 'Char Dham Moment',
+        category: normalize(item.category),
+        image: resolveCmsMedia(item.mediaUrl),
+        mediaType: item.mediaType || 'image',
+      }));
+
+    if (cmsItems.length > 0) {
+      const matched =
+        category === 'all' || category === 'chardham'
+          ? cmsItems
+          : cmsItems.filter((item) => item.category === category);
+      if (matched.length > 0) return matched;
+    }
+
+    return fallbackPhotosFor(category);
+  }, [story, category]);
+
   useEffect(() => {
-    sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    sliderRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
   }, [category]);
 
   const scrollPhotos = (direction) => {
-    const card = sliderRef.current.querySelector('.story-photo-card');
+    const card = sliderRef.current?.querySelector('.story-photo-card');
     if (!card) return;
     sliderRef.current.scrollBy({ left: direction * (card.offsetWidth + PHOTO_GAP), behavior: 'smooth' });
   };
@@ -66,20 +108,23 @@ export default function ChardhamStory() {
       <div className="Chardham-story-inner">
         {/* HEADER */}
         <div className="Chardham-story-heading">
-          <h2>Our Story For Chardham !</h2>
-          <p>Customer satisfaction is our major goal. See what our customers are saying about us.</p>
+          <h2>{story?.heading || 'Our Story For Chardham !'}</h2>
+          <p>
+            {story?.subheading ||
+              'Customer satisfaction is our major goal. See what our customers are saying about us.'}
+          </p>
         </div>
         {/* CATEGORY NAVIGATION */}
         <div className="story-category-area">
           <button
             className="story-nav-btn story-cat-prev"
             type="button"
-            onClick={() => categoryScrollRef.current.scrollBy({ left: -280, behavior: 'smooth' })}
+            onClick={() => categoryScrollRef.current?.scrollBy({ left: -280, behavior: 'smooth' })}
           >
             {' '}‹{' '}
           </button>
           <div className="story-category-scroll" id="storyCategoryScroll" ref={categoryScrollRef}>
-            {CATEGORIES.map((item) => (
+            {categories.map((item) => (
               <button
                 key={item.id}
                 className={item.id === category ? 'story-category active' : 'story-category'}
@@ -94,31 +139,45 @@ export default function ChardhamStory() {
           <button
             className="story-nav-btn story-cat-next"
             type="button"
-            onClick={() => categoryScrollRef.current.scrollBy({ left: 280, behavior: 'smooth' })}
+            onClick={() => categoryScrollRef.current?.scrollBy({ left: 280, behavior: 'smooth' })}
           >
             {' '}›{' '}
           </button>
         </div>
         {/* PHOTO SLIDER */}
         <div className="story-photo-area">
-          <button className="story-photo-arrow story-photo-prev" id="storyPhotoPrev" type="button" onClick={() => scrollPhotos(-1)}>
+          <button
+            className="story-photo-arrow story-photo-prev"
+            id="storyPhotoPrev"
+            type="button"
+            onClick={() => scrollPhotos(-1)}
+          >
             {' '}‹{' '}
           </button>
           <div className="story-photo-slider" id="storyPhotoSlider" ref={sliderRef}>
-            {photosFor(category).map((photo, index) => (
+            {photos.map((photo, index) => (
               <div className="story-photo-card" key={`${category}-${index}`}>
-                <img
-                  src={photo.image}
-                  alt={photo.title}
-                  loading="lazy"
-                  style={failed.has(photo.image) ? { display: 'none' } : undefined}
-                  onError={() => setFailed((prev) => new Set(prev).add(photo.image))}
-                />
+                {photo.mediaType === 'video' ? (
+                  <video src={photo.image} controls muted playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  <img
+                    src={photo.image}
+                    alt={photo.title}
+                    loading="lazy"
+                    style={failed.has(photo.image) ? { display: 'none' } : undefined}
+                    onError={() => setFailed((prev) => new Set(prev).add(photo.image))}
+                  />
+                )}
                 <div className="story-photo-title">{photo.title}</div>
               </div>
             ))}
           </div>
-          <button className="story-photo-arrow story-photo-next" id="storyPhotoNext" type="button" onClick={() => scrollPhotos(1)}>
+          <button
+            className="story-photo-arrow story-photo-next"
+            id="storyPhotoNext"
+            type="button"
+            onClick={() => scrollPhotos(1)}
+          >
             {' '}›{' '}
           </button>
         </div>

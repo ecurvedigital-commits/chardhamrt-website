@@ -1,14 +1,15 @@
-// @manual — hand-converted (behaviour of the original package filter <script>)
-import { useState } from 'react';
+// @manual — hand-converted (behaviour of the original package filter <script>) + synced with CMS Packages
+import { useMemo, useState } from 'react';
+import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
 
-const TABS = [
+const DEFAULT_TABS = [
   { filter: 'kedarnath', label: 'Kedarnath & Badrinath' },
   { filter: 'gangotri', label: 'Gangotri & Yamunotri' },
   { filter: 'complete', label: 'Complete Char Dham' },
   { filter: 'all', label: 'All Packages' },
 ];
 
-const PACKAGES = [
+const DEFAULT_PACKAGES = [
   {
     category: 'kedarnath',
     image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&auto=format&fit=crop',
@@ -65,31 +66,69 @@ const PACKAGES = [
   },
 ];
 
+const normalize = (s) => (s || '').toLowerCase().trim();
+
 /* "Book Your Char Dham Yatra": package cards filtered by the tabs. */
 export default function ChardhamSection() {
-  const [activeTab, setActiveTab] = useState('kedarnath');
-  // like the original, every card is shown until a tab is clicked
-  const [filter, setFilter] = useState('all');
+  const cms = useCmsHome();
+  const section = cms?.packagesSection;
+  const [activeTab, setActiveTab] = useState('all');
+
+  const packages = useMemo(() => {
+    const cmsList = cms?.featuredPackages || [];
+    if (cmsList.length > 0) {
+      return cmsList.map((pkg, idx) => ({
+        category: normalize(pkg.category || 'all'),
+        image: isRealCmsMedia(pkg.image)
+          ? resolveCmsMedia(pkg.image)
+          : DEFAULT_PACKAGES[idx % DEFAULT_PACKAGES.length].image,
+        alt: pkg.title,
+        badge: pkg.badge || 'Popular',
+        title: pkg.title,
+        duration: pkg.duration ? `◷ ${pkg.duration}` : '',
+        description: pkg.shortDescription || DEFAULT_PACKAGES[idx % DEFAULT_PACKAGES.length].description,
+      }));
+    }
+    return DEFAULT_PACKAGES;
+  }, [cms]);
+
+  const tabs = useMemo(() => {
+    if (Array.isArray(section?.filterTabs) && section.filterTabs.length > 0) {
+      return section.filterTabs.map((label) => ({
+        filter: normalize(label),
+        label,
+      }));
+    }
+    return DEFAULT_TABS;
+  }, [section]);
 
   return (
     <section className="chardham-section">
       {/* SECTION HEADING */}
       <div className="chardham-heading">
-        <span className="chardham-subtitle">EXPLORE OUR PACKAGES</span>
-        <h2>Book Your <span>Char Dham Yatra</span></h2>
-        <p>Discover divine destinations, scenic Himalayan journeys and memorable pilgrimage experiences.</p>
+        <span className="chardham-subtitle">{section?.eyebrow || 'EXPLORE OUR PACKAGES'}</span>
+        <h2>
+          {section?.heading ? (
+            section.heading
+          ) : (
+            <>
+              Book Your <span>Char Dham Yatra</span>
+            </>
+          )}
+        </h2>
+        <p>
+          {section?.subheading ||
+            'Discover divine destinations, scenic Himalayan journeys and memorable pilgrimage experiences.'}
+        </p>
       </div>
       {/* FILTER TABS */}
       <div className="chardham-tabs">
-        {TABS.map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.filter}
             className={tab.filter === activeTab ? 'chardham-tab active' : 'chardham-tab'}
             data-filter={tab.filter}
-            onClick={() => {
-              setActiveTab(tab.filter);
-              setFilter(tab.filter);
-            }}
+            onClick={() => setActiveTab(tab.filter)}
           >
             {' '}{tab.label}{' '}
           </button>
@@ -97,8 +136,12 @@ export default function ChardhamSection() {
       </div>
       {/* PACKAGE CARDS */}
       <div className="chardham-cards">
-        {PACKAGES.map((pkg) => (
-          <PackageCard key={pkg.title} {...pkg} hidden={filter !== 'all' && filter !== pkg.category} />
+        {packages.map((pkg, idx) => (
+          <PackageCard
+            key={`${pkg.title}-${idx}`}
+            {...pkg}
+            hidden={activeTab !== 'all' && pkg.category !== activeTab && !pkg.category.includes(activeTab)}
+          />
         ))}
       </div>
     </section>
@@ -117,7 +160,9 @@ function PackageCard({ category, image, alt, badge, title, duration, description
       </div>
       <div className="dham-content">
         <h3>{title}</h3>
-        <div className="dham-info"><span>{duration}</span> <span>2027</span></div>
+        <div className="dham-info">
+          <span>{duration}</span> <span>2026</span>
+        </div>
         <p className="dham-description">{description}</p>
         <div className="dham-bottom">
           <span>Uttarakhand, India</span> <span className="dham-icon">✦</span>

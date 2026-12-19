@@ -1,108 +1,58 @@
-/* Converted from <section class="promo-section"> — used by: index.html */
+import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
+
+const DEFAULT_SLIDES = [
+  { bg: 'bg-blue', image: '/images/slide1.png', title: 'Kedarnath Dham', number: '01' },
+  { bg: 'bg-orange', image: '/images/slide2.png', title: 'Badrinath Dham', number: '02' },
+  { bg: 'bg-teal', image: '/images/slide3.png', title: 'Gangotri Dham', number: '03' },
+  { bg: 'bg-purple', image: '/images/slide4.png', title: 'Yamunotri Dham', number: '04' },
+  { bg: 'bg-green', image: '/images/slide5.png', title: 'Kedarnath Temple', number: '05' },
+  { bg: 'bg-pink', image: '/images/slide6.png', title: 'Badrinath Temple', number: '06' },
+  { bg: 'bg-teal', image: '/images/slide3.png', title: 'Gangotri Temple', number: '07' },
+  { bg: 'bg-orange', image: '/images/slide2.png', title: 'Yamunotri Temple', number: '08' },
+];
+
+const BG_CYCLE = ['bg-blue', 'bg-orange', 'bg-teal', 'bg-purple', 'bg-green', 'bg-pink'];
+
+/* Converted from <section class="promo-section"> — synced with CMS Hero Slider */
 export default function PromoSection() {
+  const cms = useCmsHome();
+  const slider = cms?.heroSlider;
+
+  const cmsSlides = (slider?.slides || []).map((slide, idx) => ({
+    bg: BG_CYCLE[idx % BG_CYCLE.length],
+    image: isRealCmsMedia(slide.image)
+      ? resolveCmsMedia(slide.image)
+      : DEFAULT_SLIDES[idx % DEFAULT_SLIDES.length].image,
+    title: slide.title || DEFAULT_SLIDES[idx % DEFAULT_SLIDES.length].title,
+    number: slide.number || String(idx + 1).padStart(2, '0'),
+  }));
+
+  const slides = cmsSlides.length > 0 ? cmsSlides : DEFAULT_SLIDES;
+
+  const renderSet = (prefix) =>
+    slides.map((slide, idx) => (
+      <div className="promo-card" key={`${prefix}-${idx}`}>
+        <div className={`promo-image-bg ${slide.bg}`}>
+          <img src={slide.image} alt={slide.title} />
+        </div>
+        <span className="promo-number">{slide.number}</span>
+      </div>
+    ));
+
   return (
     <section className="promo-section">
       <div className="promo-heading">
-        <span className="promo-eyebrow">EXPLORE THE DIVINE JOURNEY</span>
-        <h2>Your Perfect Char Dham Yatra</h2>
-        <p>Explore Kedarnath, Badrinath, Gangotri and Yamunotri with memorable pilgrimage experiences.</p>
+        <span className="promo-eyebrow">{slider?.eyebrow || 'EXPLORE THE DIVINE JOURNEY'}</span>
+        <h2>{slider?.heading || 'Your Perfect Char Dham Yatra'}</h2>
+        <p>
+          {slider?.subheading ||
+            'Explore Kedarnath, Badrinath, Gangotri and Yamunotri with memorable pilgrimage experiences.'}
+        </p>
       </div>
       <div className="promo-slider">
         <div className="promo-track">
-          {/* FIRST SET */}
-          <div className="promo-card">
-            <div className="promo-image-bg bg-blue">
-              <img src="/images/slide1.png" alt="Kedarnath Dham" />
-            </div>
-            <span className="promo-number">01</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-orange">
-              <img src="/images/slide2.png" alt="Badrinath Dham" />
-            </div>
-            <span className="promo-number">02</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-teal"><img src="/images/slide3.png" alt="Gangotri Dham" /></div>
-            <span className="promo-number">03</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-purple">
-              <img src="/images/slide4.png" alt="Yamunotri Dham" />
-            </div>
-            <span className="promo-number">04</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-green">
-              <img src="/images/slide5.png" alt="Kedarnath Temple" />
-            </div>
-            <span className="promo-number">05</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-pink">
-              <img src="/images/slide6.png" alt="Badrinath Temple" />
-            </div>
-            <span className="promo-number">06</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-teal">
-              <img src="/images/slide3.png" alt="Gangotri Temple" />
-            </div>
-            <span className="promo-number">07</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-orange">
-              <img src="/images/slide2.png" alt="Yamunotri Temple" />
-            </div>
-            <span className="promo-number">08</span>
-          </div>
-          {/* DUPLICATE SET FOR INFINITE LOOP */}
-          <div className="promo-card">
-            <div className="promo-image-bg bg-blue">
-              <img src="/images/slide1.png" alt="Kedarnath Dham" />
-            </div>
-            <span className="promo-number">01</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-orange">
-              <img src="/images/slide2.png" alt="Badrinath Dham" />
-            </div>
-            <span className="promo-number">02</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-teal"><img src="/images/slide3.png" alt="Gangotri Dham" /></div>
-            <span className="promo-number">03</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-purple">
-              <img src="/images/slide4.png" alt="Yamunotri Dham" />
-            </div>
-            <span className="promo-number">04</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-green">
-              <img src="/images/slide5.png" alt="Kedarnath Temple" />
-            </div>
-            <span className="promo-number">05</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-pink">
-              <img src="/images/slide6.png" alt="Badrinath Temple" />
-            </div>
-            <span className="promo-number">06</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-teal">
-              <img src="/images/slide3.png" alt="Gangotri Temple" />
-            </div>
-            <span className="promo-number">07</span>
-          </div>
-          <div className="promo-card">
-            <div className="promo-image-bg bg-orange">
-              <img src="/images/slide2.png" alt="Yamunotri Temple" />
-            </div>
-            <span className="promo-number">08</span>
-          </div>
+          {renderSet('s1')}
+          {renderSet('s2')}
         </div>
       </div>
     </section>

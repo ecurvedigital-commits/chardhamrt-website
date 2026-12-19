@@ -1,117 +1,188 @@
-// @manual — hand-converted (behaviour of the original review slider <script>)
+// @manual — hand-converted (behaviour of the original review slider <script>) + synced with CMS Testimonials
 import { useAutoSlider, useSwipe } from '../../hooks/useAutoSlider.js';
+import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
 
-const REVIEW_COUNT = 4;
+const DEFAULT_REVIEWS = [
+  {
+    name: 'Rajesh Sharma',
+    city: 'Delhi, India',
+    avatar: 'https://plus.unsplash.com/premium_photo-1682096592504-5bc960bea6d7?w=500&auto=format&fit=crop&q=60',
+    source: 'Google',
+    rating: 5,
+    timeAgo: '2 weeks ago',
+    packageTaken: 'Char Dham Yatra · 8 Days',
+    reviewTitle: 'A beautifully organised pilgrimage experience',
+    reviewBody:
+      'The entire Char Dham journey was managed very smoothly. The team was helpful throughout the trip, the hotels were comfortable and the travel arrangements were well organised.',
+    verified: true,
+    destinationTag: 'Char Dham',
+  },
+  {
+    name: 'Anita Verma',
+    city: 'Mumbai, India',
+    avatar: 'https://images.unsplash.com/photo-1758599543125-0a927f1d7a3b?w=500&auto=format&fit=crop&q=60',
+    source: 'Google',
+    rating: 5,
+    timeAgo: '1 month ago',
+    packageTaken: 'Do Dham Yatra · 5 Days',
+    reviewTitle: 'Very helpful team for senior citizens',
+    reviewBody:
+      'We travelled with our parents and were initially worried about the journey. The team guided us properly and helped us at every stage.',
+    verified: true,
+    destinationTag: 'Kedarnath · Badrinath',
+  },
+  {
+    name: 'Amit Kapoor',
+    city: 'Bengaluru, India',
+    avatar: 'https://images.unsplash.com/photo-1599475735868-a8924c458792?w=500&auto=format&fit=crop&q=60',
+    source: 'Google',
+    rating: 5,
+    timeAgo: '2 months ago',
+    packageTaken: 'Kedarnath Helicopter · 2 Days',
+    reviewTitle: 'Excellent helicopter travel experience',
+    reviewBody:
+      'Our Kedarnath helicopter trip was handled professionally. The team shared all the required information beforehand and kept us updated about the journey.',
+    verified: true,
+    destinationTag: 'Kedarnath Dham',
+  },
+  {
+    name: 'Neha Agarwal',
+    city: 'Jaipur, India',
+    avatar: 'https://plus.unsplash.com/premium_photo-1681494630816-6711406f51f5?w=500&auto=format&fit=crop&q=60',
+    source: 'Google',
+    rating: 5,
+    timeAgo: '3 months ago',
+    packageTaken: 'Family Char Dham · 9 Days',
+    reviewTitle: 'A memorable family spiritual journey',
+    reviewBody:
+      'From hotel arrangements to transportation, everything was planned properly. Our family enjoyed the journey and the team remained available whenever we needed assistance.',
+    verified: true,
+    destinationTag: 'Char Dham Yatra',
+  },
+];
 
-/* Converted from <section class="premium-reviews"> — used by: index.html, noindex.html */
+/* Converted from <section class="premium-reviews"> — synced with CMS Testimonials */
 export default function PremiumReviews() {
-  const slider = useAutoSlider(REVIEW_COUNT, 5500);
+  const cms = useCmsHome();
+  const section = cms?.testimonialsSection;
+
+  const reviews =
+    Array.isArray(section?.reviews) && section.reviews.length > 0
+      ? section.reviews.map((r, idx) => ({
+          name: r.name,
+          city: r.city || '',
+          avatar: isRealCmsMedia(r.avatar)
+            ? resolveCmsMedia(r.avatar)
+            : DEFAULT_REVIEWS[idx % DEFAULT_REVIEWS.length].avatar,
+          source: r.source || 'Google',
+          rating: Number(r.rating) || 5,
+          timeAgo: r.timeAgo || '',
+          packageTaken: r.packageTaken || '',
+          reviewTitle: r.reviewTitle || '',
+          reviewBody: r.reviewBody || '',
+          verified: r.verified !== false,
+          destinationTag: r.destinationTag || 'Char Dham',
+        }))
+      : DEFAULT_REVIEWS;
+
+  const slider = useAutoSlider(reviews.length, 5500);
   const swipe = useSwipe(slider.next, slider.prev);
-  const reviewClass = (index) => (index === slider.current ? 'premium-review active' : 'premium-review');
+  const summary = section?.ratingSummary;
+  const stars = summary?.stars || { five: 92, four: 6, three: 2, two: 0, one: 0 };
+
+  const breakdown = [
+    { star: 5, pct: stars.five ?? 0 },
+    { star: 4, pct: stars.four ?? 0 },
+    { star: 3, pct: stars.three ?? 0 },
+    { star: 2, pct: stars.two ?? 0 },
+    { star: 1, pct: stars.one ?? 0 },
+  ];
 
   return (
     <section className="premium-reviews" id="reviews">
       <div className="reviews-wrapper">
-        {/* =========================
-               SECTION HEADER
-          ==========================*/}
+        {/* SECTION HEADER */}
         <div className="reviews-header">
           <div className="reviews-header-content">
-            <div className="reviews-kicker"><span></span> TRAVELLER STORIES <span></span></div>
-            <h2>Experiences That <em>Speak For Us</em></h2>
+            <div className="reviews-kicker">
+              <span></span> {section?.eyebrow || 'TRAVELLER STORIES'} <span></span>
+            </div>
+            <h2>
+              {section?.heading ? (
+                section.heading
+              ) : (
+                <>
+                  Experiences That <em>Speak For Us</em>
+                </>
+              )}
+            </h2>
             <p>
-              Every journey carries a story. Read what our travellers experienced during their Char Dham pilgrimage.
+              {section?.subheading ||
+                'Every journey carries a story. Read what our travellers experienced during their Char Dham pilgrimage.'}
             </p>
           </div>
           {/* GOOGLE RATING */}
           <div className="google-review-card">
             <div className="google-icon">G</div>
             <div className="google-review-content">
-              <div className="google-title">Google Reviews</div>
+              <div className="google-title">{summary?.source || 'Google Reviews'}</div>
               <div className="google-rating-row">
-                <strong>4.9</strong>
+                <strong>{summary?.overall ?? '4.9'}</strong>
                 <div className="google-stars">★★★★★</div>
               </div>
-              <span className="google-caption"> Traveller experiences </span>
+              <span className="google-caption">
+                {summary?.totalReviews ? `${summary.totalReviews}+ reviews` : 'Traveller experiences'}
+              </span>
             </div>
           </div>
         </div>
-        {/* =========================
-               REVIEWS CONTENT
-          ==========================*/}
+        {/* REVIEWS CONTENT */}
         <div className="reviews-layout">
-          {/* =========================
-                 RATING PANEL
-            ==========================*/}
           <aside className="rating-panel">
             <div className="rating-panel-inner">
-              <span className="rating-label"> Overall Experience </span>
-              <div className="rating-number">4.9</div>
+              <span className="rating-label">Overall Experience</span>
+              <div className="rating-number">{summary?.overall ?? '4.9'}</div>
               <div className="rating-stars">★★★★★</div>
               <p className="rating-description">
                 Traveller feedback reflects our focus on comfortable, organised and memorable pilgrimage experiences.
               </p>
-              {/* DIVIDER */}
               <div className="rating-divider"></div>
-              {/* RATING BREAKDOWN */}
               <div className="rating-breakdown">
-                <div className="rating-line">
-                  <span>5</span>
-                  {" "}
-                  <span className="small-star">★</span>
-                  <div className="rating-bar"><span style={{ width: "92%" }}></span></div>
-                  <small>92%</small>
-                </div>
-                <div className="rating-line">
-                  <span>4</span>
-                  {" "}
-                  <span className="small-star">★</span>
-                  <div className="rating-bar"><span style={{ width: "6%" }}></span></div>
-                  <small>6%</small>
-                </div>
-                <div className="rating-line">
-                  <span>3</span>
-                  {" "}
-                  <span className="small-star">★</span>
-                  <div className="rating-bar"><span style={{ width: "2%" }}></span></div>
-                  <small>2%</small>
-                </div>
-                <div className="rating-line">
-                  <span>2</span>
-                  {" "}
-                  <span className="small-star">★</span>
-                  <div className="rating-bar"><span style={{ width: "0%" }}></span></div>
-                  <small>0%</small>
-                </div>
-                <div className="rating-line">
-                  <span>1</span>
-                  {" "}
-                  <span className="small-star">★</span>
-                  <div className="rating-bar"><span style={{ width: "0%" }}></span></div>
-                  <small>0%</small>
-                </div>
+                {breakdown.map((row) => (
+                  <div className="rating-line" key={row.star}>
+                    <span>{row.star}</span> <span className="small-star">★</span>
+                    <div className="rating-bar">
+                      <span style={{ width: `${row.pct}%` }}></span>
+                    </div>
+                    <small>{row.pct}%</small>
+                  </div>
+                ))}
               </div>
-              {/* TRUST INFO */}
               <div className="rating-trust">
-                <div className="trust-row">
-                  <div className="trust-check">✓</div>
-                  <div><strong>Traveller Focused</strong> <span>Comfort throughout the journey</span></div>
-                </div>
-                <div className="trust-row">
-                  <div className="trust-check">✓</div>
-                  <div><strong>Personal Assistance</strong> <span>Support when you need it</span></div>
-                </div>
+                {(Array.isArray(section?.badgePoints) && section.badgePoints.length > 0
+                  ? section.badgePoints
+                  : ['Traveller Focused', 'Personal Assistance']
+                ).map((point, idx) => (
+                  <div className="trust-row" key={idx}>
+                    <div className="trust-check">✓</div>
+                    <div>
+                      <strong>{point}</strong>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </aside>
-          {/* =========================
-                 REVIEW SLIDER
-            ==========================*/}
+
+          {/* REVIEW SLIDER */}
           <div className="review-slider-area">
-            <button className="premium-review-arrow review-left" id="reviewPrev" aria-label="Previous review" onClick={slider.prev}>
-              {" "}
+            <button
+              className="premium-review-arrow review-left"
+              id="reviewPrev"
+              aria-label="Previous review"
+              onClick={slider.prev}
+            >
               <span>←</span>
-              {" "}
             </button>
             <div
               className="premium-review-slider"
@@ -120,143 +191,61 @@ export default function PremiumReviews() {
               onMouseLeave={slider.resume}
               {...swipe}
             >
-              {/* REVIEW 1 */}
-              <article className={reviewClass(0)}>
-                <div className="review-top">
-                  <div className="review-user">
-                    <div className="review-avatar-wrap">
-                      <img src={"https://plus.unsplash.com/premium_photo-1682096592504-5bc960bea6d7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YnVzaW5lc3NtYW4lMjBtZW4lMjBpbWFnZXMufGVufDB8fDB8fHww"} alt="Rajesh Sharma" />
-                      {" "}
-                      <span className="avatar-check"> ✓ </span>
+              {reviews.map((review, index) => (
+                <article
+                  key={`${review.name}-${index}`}
+                  className={index === slider.current ? 'premium-review active' : 'premium-review'}
+                >
+                  <div className="review-top">
+                    <div className="review-user">
+                      <div className="review-avatar-wrap">
+                        <img src={review.avatar} alt={review.name} />
+                        {review.verified && <span className="avatar-check">✓</span>}
+                      </div>
+                      <div className="review-user-info">
+                        <h3>{review.name}</h3>
+                        <span>{review.city}</span>
+                      </div>
                     </div>
-                    <div className="review-user-info"><h3>Rajesh Sharma</h3><span> Delhi, India </span></div>
-                  </div>
-                  <div className="review-google"><span>G</span> Google</div>
-                </div>
-                <div className="review-info-row">
-                  <div className="review-stars">★★★★★</div>
-                  <span className="review-date"> 2 weeks ago </span>
-                </div>
-                <div className="trip-tags"><span> Char Dham Yatra </span> <span> 8 Days </span></div>
-                <div className="review-content">
-                  <div className="quote-mark">“</div>
-                  <h4>A beautifully organised pilgrimage experience</h4>
-                  <p>
-                    The entire Char Dham journey was managed very smoothly. The team was helpful throughout the trip, the hotels were comfortable and the travel arrangements were well organised. It made our pilgrimage much more peaceful and enjoyable.
-                  </p>
-                </div>
-                <div className="review-bottom">
-                  <span className="verified-review"> <b>✓</b> Verified Traveller </span>
-                  {" "}
-                  <span className="review-destination"> Char Dham </span>
-                </div>
-              </article>
-              {/* REVIEW 2 */}
-              <article className={reviewClass(1)}>
-                <div className="review-top">
-                  <div className="review-user">
-                    <div className="review-avatar-wrap">
-                      <img src={"https://images.unsplash.com/photo-1758599543125-0a927f1d7a3b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGJ1c2luZXNzbWFuJTIwbGFkeSUyMGltYWdlcy58ZW58MHx8MHx8fDA%3D"} alt="Anita Verma" />
-                      {" "}
-                      <span className="avatar-check"> ✓ </span>
-                    </div>
-                    <div className="review-user-info"><h3>Anita Verma</h3><span> Mumbai, India </span></div>
-                  </div>
-                  <div className="review-google"><span>G</span> Google</div>
-                </div>
-                <div className="review-info-row">
-                  <div className="review-stars">★★★★★</div>
-                  <span className="review-date"> 1 month ago </span>
-                </div>
-                <div className="trip-tags"><span> Do Dham Yatra </span> <span> 5 Days </span></div>
-                <div className="review-content">
-                  <div className="quote-mark">“</div>
-                  <h4>Very helpful team for senior citizens</h4>
-                  <p>
-                    We travelled with our parents and were initially worried about the journey. The team guided us properly and helped us at every stage. Everything was explained clearly and the overall experience was comfortable.
-                  </p>
-                </div>
-                <div className="review-bottom">
-                  <span className="verified-review"> <b>✓</b> Verified Traveller </span>
-                  {" "}
-                  <span className="review-destination"> Kedarnath · Badrinath </span>
-                </div>
-              </article>
-              {/* REVIEW 3 */}
-              <article className={reviewClass(2)}>
-                <div className="review-top">
-                  <div className="review-user">
-                    <div className="review-avatar-wrap">
-                      <img src={"https://images.unsplash.com/photo-1599475735868-a8924c458792?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8c2VsZiUyMGVtcGxveWVzJTIwbWVuJTIwaW1hZ2VzLnxlbnwwfHwwfHx8MA%3D%3D"} alt="Amit Kapoor" />
-                      {" "}
-                      <span className="avatar-check"> ✓ </span>
-                    </div>
-                    <div className="review-user-info">
-                      <h3>Amit Kapoor</h3>
-                      <span> Bengaluru, India </span>
+                    <div className="review-google">
+                      <span>G</span> {review.source}
                     </div>
                   </div>
-                  <div className="review-google"><span>G</span> Google</div>
-                </div>
-                <div className="review-info-row">
-                  <div className="review-stars">★★★★★</div>
-                  <span className="review-date"> 2 months ago </span>
-                </div>
-                <div className="trip-tags"><span> Kedarnath Helicopter </span> <span> 2 Days </span></div>
-                <div className="review-content">
-                  <div className="quote-mark">“</div>
-                  <h4>Excellent helicopter travel experience</h4>
-                  <p>
-                    Our Kedarnath helicopter trip was handled professionally. The team shared all the required information beforehand and kept us updated about the journey. The experience was convenient, organised and memorable.
-                  </p>
-                </div>
-                <div className="review-bottom">
-                  <span className="verified-review"> <b>✓</b> Verified Traveller </span>
-                  {" "}
-                  <span className="review-destination"> Kedarnath Dham </span>
-                </div>
-              </article>
-              {/* REVIEW 4 */}
-              <article className={reviewClass(3)}>
-                <div className="review-top">
-                  <div className="review-user">
-                    <div className="review-avatar-wrap">
-                      <img src={"https://plus.unsplash.com/premium_photo-1681494630816-6711406f51f5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c2VsZiUyMGVtcGxveWVzJTIwd29tYW4lMjBpbWFnZXMufGVufDB8fDB8fHww"} alt="Neha Agarwal" />
-                      {" "}
-                      <span className="avatar-check"> ✓ </span>
-                    </div>
-                    <div className="review-user-info"><h3>Neha Agarwal</h3><span> Jaipur, India </span></div>
+                  <div className="review-info-row">
+                    <div className="review-stars">{'★'.repeat(Math.min(5, Math.max(1, review.rating)))}</div>
+                    <span className="review-date">{review.timeAgo}</span>
                   </div>
-                  <div className="review-google"><span>G</span> Google</div>
-                </div>
-                <div className="review-info-row">
-                  <div className="review-stars">★★★★★</div>
-                  <span className="review-date"> 3 months ago </span>
-                </div>
-                <div className="trip-tags"><span> Family Char Dham </span> <span> 9 Days </span></div>
-                <div className="review-content">
-                  <div className="quote-mark">“</div>
-                  <h4>A memorable family spiritual journey</h4>
-                  <p>
-                    From hotel arrangements to transportation, everything was planned properly. Our family enjoyed the journey and the team remained available whenever we needed assistance. A truly memorable spiritual journey.
-                  </p>
-                </div>
-                <div className="review-bottom">
-                  <span className="verified-review"> <b>✓</b> Verified Traveller </span>
-                  {" "}
-                  <span className="review-destination"> Char Dham Yatra </span>
-                </div>
-              </article>
+                  {review.packageTaken && (
+                    <div className="trip-tags">
+                      <span>{review.packageTaken}</span>
+                    </div>
+                  )}
+                  <div className="review-content">
+                    <div className="quote-mark">“</div>
+                    {review.reviewTitle && <h4>{review.reviewTitle}</h4>}
+                    <p>{review.reviewBody}</p>
+                  </div>
+                  <div className="review-bottom">
+                    {review.verified && (
+                      <span className="verified-review">
+                        <b>✓</b> Verified Traveller
+                      </span>
+                    )}
+                    <span className="review-destination">{review.destinationTag}</span>
+                  </div>
+                </article>
+              ))}
             </div>
-            <button className="premium-review-arrow review-right" id="reviewNext" aria-label="Next review" onClick={slider.next}>
-              {" "}
+            <button
+              className="premium-review-arrow review-right"
+              id="reviewNext"
+              aria-label="Next review"
+              onClick={slider.next}
+            >
               <span>→</span>
-              {" "}
             </button>
-            {" "}
-            {/* DOTS */}
             <div className="premium-review-dots">
-              {Array.from({ length: REVIEW_COUNT }, (_, index) => (
+              {reviews.map((_, index) => (
                 <button
                   key={index}
                   className={index === slider.current ? 'premium-dot active' : 'premium-dot'}

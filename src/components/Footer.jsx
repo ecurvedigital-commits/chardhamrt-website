@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import NavAnchor from './NavAnchor.jsx';
+import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../cms/useCmsHome.js';
 
 /* The devotional line in the red footer banner differed from page to page. */
 export const MANTRAS = {
@@ -35,15 +36,49 @@ const SERVICES = [
  * familyLabel  — label of the "Family Yatra" useful link (the home page used "Family")
  */
 export default function Footer({ mantra = 'badrinath', familyLabel = 'Family Yatra' }) {
-  const usefulLinks = [
-    { label: 'Home', to: '/' },
-    { label: 'About Us', to: '/about_us.html' },
-    { label: 'Char Dham Packages', to: '/complete_chardham.html' },
-    { label: 'Do Dham', to: '/keder_badri.html' },
-    { label: familyLabel, href: 'family_yatra.html' }, // original link target (page does not exist)
-    { label: 'Privacy Policy', to: '/privacy_policy.html' },
-    { label: 'Contact Us', to: '/contact_us.html' },
-  ];
+  const cms = useCmsHome();
+  const settings = cms?.siteSettings;
+  const footer = cms?.sacredFooter;
+
+  const phone = settings?.phone || '+917500311774';
+  const email = settings?.email || 'raghuvanshitravels27@gmail.com';
+  const address = settings?.officeAddress || 'Haridwar, Uttarakhand';
+  const aboutText =
+    settings?.footerText ||
+    'Your spiritual journey deserves careful planning. Explore Kedarnath, Badrinath, Gangotri and Yamunotri with comfortable travel and dedicated pilgrimage assistance.';
+  const logoSrc = isRealCmsMedia(settings?.logo) ? resolveCmsMedia(settings.logo) : '/images/LOGO - 2.png';
+  const mantraText = footer?.hindiShloka || MANTRAS[mantra];
+
+  const dhams =
+    Array.isArray(footer?.dhams) && footer.dhams.length > 0
+      ? footer.dhams.map((d, idx) => ({
+          number: String(idx + 1).padStart(2, '0'),
+          name: d.name,
+          note: d.tagline || '',
+          to: d.link?.startsWith('/') ? d.link : `/${d.link || ''}`,
+        }))
+      : FOUR_DHAMS;
+
+  const services =
+    Array.isArray(footer?.services) && footer.services.length > 0
+      ? footer.services.map((s) => s.label)
+      : SERVICES;
+
+  const usefulLinks =
+    Array.isArray(footer?.usefulLinks) && footer.usefulLinks.length > 0
+      ? footer.usefulLinks.map((u) => ({
+          label: u.label,
+          to: u.link?.startsWith('/') ? u.link : `/${u.link || ''}`,
+        }))
+      : [
+          { label: 'Home', to: '/' },
+          { label: 'About Us', to: '/about_us.html' },
+          { label: 'Char Dham Packages', to: '/complete_chardham.html' },
+          { label: 'Do Dham', to: '/keder_badri.html' },
+          { label: familyLabel, href: 'family_yatra.html' },
+          { label: 'Privacy Policy', to: '/privacy_policy.html' },
+          { label: 'Contact Us', to: '/contact_us.html' },
+        ];
 
   return (
     <footer className="cd-footer">
@@ -54,7 +89,7 @@ export default function Footer({ mantra = 'badrinath', familyLabel = 'Family Yat
             <span className="cd-footer-hero-om">ॐ</span>
             <div><span className="cd-footer-eyebrow"> THE SACRED JOURNEY </span><h2>Char Dham Yatra</h2></div>
           </div>
-          <p className="cd-footer-hero-text">{MANTRAS[mantra]}</p>
+          <p className="cd-footer-hero-text">{mantraText}</p>
         </div>
       </div>
 
@@ -67,27 +102,24 @@ export default function Footer({ mantra = 'badrinath', familyLabel = 'Family Yat
                  into the two sibling links below, which is what is rendered here) */}
             <div className="cd-footer-brand">
               <a href="#" className="cd-footer-logo"> </a>
-              <a href="#" className="logo"> <img src="/images/LOGO - 2.png" alt="Char Dham Yatra Logo" /> </a>
+              <a href="#" className="logo"> <img src={logoSrc} alt="Char Dham Yatra Logo" /> </a>
               <div><strong> CHAR DHAM </strong> <small> YATRA </small></div>
-              <p className="cd-footer-about">
-                Your spiritual journey deserves careful planning. Explore Kedarnath, Badrinath, Gangotri and Yamunotri with comfortable travel and dedicated pilgrimage assistance.
-              </p>
+              <p className="cd-footer-about">{aboutText}</p>
               <div className="cd-footer-contact">
                 <div className="cd-contact">
                   <div className="cd-contact-icon"><i className="fa-solid fa-phone"></i></div>
-                  <div><small> Call For Assistance </small> <a href="tel:++917500311774"> +917500311774 </a></div>
+                  <div><small> Call For Assistance </small> <a href={`tel:${phone}`}> {phone} </a></div>
                 </div>
                 <div className="cd-contact">
                   <div className="cd-contact-icon"><i className="fa-solid fa-envelope"></i></div>
                   <div>
                     <small> Email Us </small>{' '}
-                    {/* href kept exactly as in the original */}
-                    <a href="raghuvanshitravels27@gmail.com"> raghuvanshitravels27@gmail.com </a>
+                    <a href={`mailto:${email}`}> {email} </a>
                   </div>
                 </div>
                 <div className="cd-contact">
                   <div className="cd-contact-icon"><i className="fa-solid fa-location-dot"></i></div>
-                  <div><small> Visit Our Office </small> <span> Haridwar, Uttarakhand </span></div>
+                  <div><small> Visit Our Office </small> <span> {address} </span></div>
                 </div>
               </div>
             </div>
@@ -97,7 +129,7 @@ export default function Footer({ mantra = 'badrinath', familyLabel = 'Family Yat
               <span className="cd-footer-label"> SACRED DESTINATIONS </span>
               <h3>The Four Dhams</h3>
               <div className="cd-footer-line"></div>
-              {FOUR_DHAMS.map((dham, i) => (
+              {dhams.map((dham, i) => (
                 <Fragment key={dham.name}>
                   {i > 0 && ' '}
                   <NavAnchor to={dham.to} className="cd-dham">
@@ -115,7 +147,7 @@ export default function Footer({ mantra = 'badrinath', familyLabel = 'Family Yat
               <h3>Plan Your Journey</h3>
               <div className="cd-footer-line"></div>
               <ul>
-                {SERVICES.map((service) => (
+                {services.map((service) => (
                   <li key={service}><a> {service} </a></li>
                 ))}
               </ul>

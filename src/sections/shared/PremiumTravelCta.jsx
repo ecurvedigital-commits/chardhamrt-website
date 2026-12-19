@@ -1,42 +1,91 @@
 import { Link } from 'react-router-dom';
+import { useCmsHome } from '../../cms/useCmsHome.js';
 
-/* Converted from <section class="premium-travel-cta"> — used by: index.html, noindex.html */
+const DEFAULT_POINTS = [
+  'Experienced Travel Team',
+  'Personalized Tour Planning',
+  'Dedicated Customer Support',
+];
+
+const DEFAULT_STATS = [
+  { icon: '👥', value: '500+', label: 'Happy Customers' },
+  { icon: '★', value: '10+', label: 'Years Experience' },
+  { icon: '✈', value: '20+', label: 'Tours Completed' },
+  { icon: '✓', value: '100%', label: 'Professional Team' },
+];
+
+const ICON_MAP = {
+  users: '👥',
+  star: '★',
+  plane: '✈',
+  check: '✓',
+  shield: '🛡',
+  heart: '♥',
+};
+
+/* Converted from <section class="premium-travel-cta"> — synced with CMS Trust & Stats */
 export default function PremiumTravelCta() {
+  const cms = useCmsHome();
+  const trust = cms?.trustSection;
+
+  const points =
+    Array.isArray(trust?.checklistPoints) && trust.checklistPoints.length > 0
+      ? trust.checklistPoints
+      : DEFAULT_POINTS;
+
+  const stats =
+    Array.isArray(trust?.stats) && trust.stats.length > 0
+      ? trust.stats.map((s, idx) => ({
+          icon: ICON_MAP[s.icon] || s.icon || DEFAULT_STATS[idx % DEFAULT_STATS.length].icon,
+          value: s.value,
+          label: s.label,
+        }))
+      : DEFAULT_STATS;
+
+  const ctaLink = trust?.ctaLink || '/contact_us.html';
+  const isInternal = ctaLink.startsWith('/');
+
   return (
     <section className="premium-travel-cta">
       <div className="premium-cta-wrapper">
         {/* LEFT CONTENT */}
         <div className="premium-cta-left">
           <div className="premium-trust-badge">
-            <span className="premium-badge-dot"></span>
-            {" "}
-            TRUSTED TRAVEL PARTNER
+            <span className="premium-badge-dot"></span>{' '}
+            {trust?.eyebrow || 'TRUSTED TRAVEL PARTNER'}
           </div>
-          <h2>Travel With <span>Confidence.</span> <br /> Journey With Us.</h2>
+          <h2>
+            {trust?.heading ? (
+              trust.heading
+            ) : (
+              <>
+                Travel With <span>Confidence.</span> <br /> Journey With Us.
+              </>
+            )}
+          </h2>
           <p className="premium-cta-description">
-            From spiritual pilgrimages to unforgettable holidays, our experienced team takes care of every detail to make your journey comfortable, safe and memorable.
+            {trust?.paragraph ||
+              'From spiritual pilgrimages to unforgettable holidays, our experienced team takes care of every detail to make your journey comfortable, safe and memorable.'}
           </p>
           {/* MINI TRUST POINTS */}
           <div className="premium-trust-points">
-            <div className="premium-trust-point">
-              <span className="premium-check">✓</span>
-              {" "}
-              <span>Experienced Travel Team</span>
-            </div>
-            <div className="premium-trust-point">
-              <span className="premium-check">✓</span>
-              {" "}
-              <span>Personalized Tour Planning</span>
-            </div>
-            <div className="premium-trust-point">
-              <span className="premium-check">✓</span>
-              {" "}
-              <span>Dedicated Customer Support</span>
-            </div>
+            {points.map((pt, idx) => (
+              <div className="premium-trust-point" key={idx}>
+                <span className="premium-check">✓</span> <span>{pt}</span>
+              </div>
+            ))}
           </div>
           {/* CTA BUTTONS */}
           <div className="premium-cta-buttons">
-            <Link to="/contact_us.html" className="premium-main-btn"> Plan Your Journey <span>→</span> </Link>
+            {isInternal ? (
+              <Link to={ctaLink} className="premium-main-btn">
+                {trust?.ctaLabel || 'Plan Your Journey'} <span>→</span>
+              </Link>
+            ) : (
+              <a href={ctaLink} className="premium-main-btn">
+                {trust?.ctaLabel || 'Plan Your Journey'} <span>→</span>
+              </a>
+            )}
           </div>
         </div>
         {/* RIGHT STATS */}
@@ -46,41 +95,23 @@ export default function PremiumTravelCta() {
             <h3>Experience You Can Trust</h3>
           </div>
           <div className="premium-stat-grid">
-            {/* STAT 1 */}
-            <div className="premium-stat-card">
-              <div className="premium-stat-icon"><span>👥</span></div>
-              <div className="premium-stat-content">
-                <h4><span className="counter-number">500</span>+</h4>
-                <p>Happy Customers</p>
+            {stats.map((stat, idx) => (
+              <div className="premium-stat-card" key={idx}>
+                <div className="premium-stat-icon">
+                  <span>{stat.icon}</span>
+                </div>
+                <div className="premium-stat-content">
+                  <h4>{stat.value}</h4>
+                  <p>{stat.label}</p>
+                </div>
               </div>
-            </div>
-            {/* STAT 2 */}
-            <div className="premium-stat-card">
-              <div className="premium-stat-icon"><span>★</span></div>
-              <div className="premium-stat-content">
-                <h4><span className="counter-number">10</span>+</h4>
-                <p>Years Experience</p>
-              </div>
-            </div>
-            {/* STAT 3 */}
-            <div className="premium-stat-card">
-              <div className="premium-stat-icon"><span>✈</span></div>
-              <div className="premium-stat-content">
-                <h4><span className="counter-number">20</span>+</h4>
-                <p>Tours Completed</p>
-              </div>
-            </div>
-            {/* STAT 4 */}
-            <div className="premium-stat-card">
-              <div className="premium-stat-icon"><span>✓</span></div>
-              <div className="premium-stat-content"><h4>100%</h4><p>Professional Team</p></div>
-            </div>
+            ))}
           </div>
           {/* BOTTOM TRUST STRIP */}
           <div className="premium-support-strip">
             <div className="premium-support-icon">✓</div>
             <div>
-              <strong> Your Journey, Our Responsibility </strong>
+              <strong>{trust?.responsibilityText || 'Your Journey, Our Responsibility'}</strong>
               <p>We are here to support you at every step.</p>
             </div>
           </div>

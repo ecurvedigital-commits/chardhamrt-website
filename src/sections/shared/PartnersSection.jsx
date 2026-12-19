@@ -1,7 +1,4 @@
-import { useEffect, useState } from 'react';
-
-const CMS_URL = (import.meta.env.VITE_CMS_URL || '').replace(/\/$/, '');
-const API_KEY = import.meta.env.VITE_CMS_API_KEY || '';
+import { useCmsHome, isRealCmsMedia, resolveCmsMedia } from '../../cms/useCmsHome.js';
 
 const FALLBACK_CERTIFICATIONS = [
   {
@@ -18,54 +15,17 @@ const FALLBACK_CERTIFICATIONS = [
   { title: 'Government of Uttarakhand', subtitle: 'State Government', image: '/certifications/certificate7.jpeg' },
 ];
 
-function resolveCertImage(url) {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
-    return url;
-  }
-  if (url.startsWith('/uploads/')) {
-    return `${CMS_URL}${url}`;
-  }
-  if (url.startsWith('/')) {
-    return url;
-  }
-  return `/${url}`;
-}
-
 /* Converted from <section class="partners-section"> — synced live with CMS Certifications */
 export default function PartnersSection() {
-  const [sectionCopy, setSectionCopy] = useState(null);
-  const [cmsCerts, setCmsCerts] = useState(null);
+  const cms = useCmsHome();
+  const sectionCopy = cms?.certificationsSection;
 
-  useEffect(() => {
-    if (!CMS_URL || !API_KEY) return undefined;
-    let cancelled = false;
-    fetch(`${CMS_URL}/api/public/home`, { headers: { 'x-api-key': API_KEY } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (cancelled || !json?.data) return;
-        if (json.data.certificationsSection) {
-          setSectionCopy(json.data.certificationsSection);
-          const list = json.data.certificationsSection.items;
-          if (Array.isArray(list) && list.length > 0) {
-            setCmsCerts(list);
-          }
-        }
-      })
-      .catch(() => {
-        /* keep fallback certifications if CMS is unreachable */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const realCmsCerts = (cmsCerts || [])
-    .filter((item) => item.image && (item.image.startsWith('/uploads/') || item.image.startsWith('http')))
+  const realCmsCerts = (sectionCopy?.items || [])
+    .filter((item) => isRealCmsMedia(item.image))
     .map((item) => ({
       title: item.title,
       subtitle: item.subtitle || '',
-      image: resolveCertImage(item.image),
+      image: resolveCmsMedia(item.image),
     }));
 
   const cards =
