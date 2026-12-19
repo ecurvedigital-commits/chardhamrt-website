@@ -11,10 +11,9 @@
         .cd-hero {
             position: relative;
             width: 100%;
-            height: auto;
-            min-height: 0;
-            max-height: calc(100vh - 120px);
-            aspect-ratio: 16 / 9;
+            height: calc(100vh - 120px);
+            min-height: 460px;
+            max-height: 820px;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -39,7 +38,7 @@
             height: 100%;
             display: block;
             object-fit: cover;
-            object-position: center;
+            object-position: center 15%;
             opacity: 0;
             visibility: hidden;
             transition: opacity 1.2s ease, visibility 1.2s ease;
