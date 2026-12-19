@@ -11,9 +11,10 @@
         .cd-hero {
             position: relative;
             width: 100%;
-            height: calc(100vh - 120px);
-            min-height: 460px;
-            max-height: 700px;
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -37,7 +38,7 @@
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
             opacity: 0;
             visibility: hidden;
@@ -129,9 +130,10 @@
         /* MOBILE */
         @media (max-width: 700px) {
             .cd-hero {
-                height: calc(100svh - 62px);
-                min-height: 500px;
-                max-height: 740px;
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                aspect-ratio: 9 / 16;
             }
 
             .cd-hero-destinations {
@@ -164,9 +166,10 @@
         /* SMALL MOBILE */
         @media (max-width: 380px) {
             .cd-hero {
-                height: calc(100svh - 58px);
-                min-height: 460px;
-                max-height: 680px;
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                aspect-ratio: 9 / 16;
             }
 
             .cd-hero-destinations {
