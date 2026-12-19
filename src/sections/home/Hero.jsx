@@ -1,9 +1,10 @@
-// @manual — hand-converted (behaviour of the original hero <script>) + synced with CMS Hero & Videos
+// @manual — hand-converted (behaviour of the original hero <script>) + synced with CMS Desktop & Mobile Videos
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
 
-const DEFAULT_VIDEOS = ['/videos/banner_video1.mp4', '/videos/banner_video2.mp4'];
+const DEFAULT_DESKTOP_VIDEOS = ['/videos/banner_video1.mp4', '/videos/banner_video2.mp4'];
+const DEFAULT_MOBILE_VIDEOS = ['/videos/mobile_video1.mp4', '/videos/mobile_video2.mp4'];
 
 const DEFAULT_QUICK_LINKS = [
   { label: 'Kedarnath', link: '/kedernath.html' },
@@ -14,18 +15,43 @@ const DEFAULT_QUICK_LINKS = [
   { label: 'Dubai', link: '/dubai.html' },
 ];
 
-/* Home hero: background videos that play one after the other, in a loop. */
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= breakpoint : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [breakpoint]);
+
+  return isMobile;
+}
+
+/* Home hero: plays desktop videos on desktop, dedicated vertical videos on mobile. */
 export default function Hero() {
   const cms = useCmsHome();
   const hero = cms?.hero;
+  const isMobile = useIsMobile(768);
 
   const videos = useMemo(() => {
-    const cmsVideos = (hero?.videos || [])
+    if (isMobile) {
+      const cmsMobile = (hero?.mobileVideos || [])
+        .map((v) => v.videoUrl)
+        .filter((url) => isRealCmsMedia(url) || url.startsWith('videos/'))
+        .map(resolveCmsMedia);
+      return cmsMobile.length > 0 ? cmsMobile : DEFAULT_MOBILE_VIDEOS;
+    }
+
+    const cmsDesktop = (hero?.videos || [])
       .map((v) => v.videoUrl)
       .filter((url) => isRealCmsMedia(url) || url === 'videos/banner_video1.mp4' || url === 'videos/banner_video2.mp4')
       .map(resolveCmsMedia);
-    return cmsVideos.length > 0 ? cmsVideos : DEFAULT_VIDEOS;
-  }, [hero]);
+    return cmsDesktop.length > 0 ? cmsDesktop : DEFAULT_DESKTOP_VIDEOS;
+  }, [hero, isMobile]);
 
   const quickLinks = useMemo(() => {
     if (Array.isArray(hero?.quickLinks) && hero.quickLinks.length > 0) {
@@ -43,13 +69,14 @@ export default function Hero() {
 
   useEffect(() => {
     setCurrent(0);
-  }, [videos.length]);
+    changing.current = false;
+  }, [videos]);
 
-  // start the first video (muted, so the browser allows autoplay)
   useEffect(() => {
     const first = videoRefs.current[0];
     if (!first) return;
     first.muted = true;
+    first.currentTime = 0;
     first.play().catch((error) => console.log('Autoplay could not start:', error));
   }, [videos]);
 
