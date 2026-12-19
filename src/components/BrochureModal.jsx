@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BROCHURE_CATEGORIES } from '../data/brochures.js';
+import { toCleanPath } from '../routes.js';
 
 const CMS_URL = (import.meta.env.VITE_CMS_URL || '').replace(/\/$/, '');
 const API_KEY = import.meta.env.VITE_CMS_API_KEY || '';
@@ -115,7 +116,7 @@ export default function BrochureModal({ open, onClose }) {
   const handleView = (to) => {
     if (!to) return;
     onClose();
-    navigate(to);
+    navigate(toCleanPath(to));
   };
 
   const handleDownload = (item) => {
@@ -132,7 +133,7 @@ export default function BrochureModal({ open, onClose }) {
     }
     if (item.to) {
       onClose();
-      navigate(item.to);
+      navigate(toCleanPath(item.to));
       setTimeout(() => window.print(), 700);
     }
   };

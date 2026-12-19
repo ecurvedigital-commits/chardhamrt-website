@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
+import { toCleanPath } from '../../routes.js';
 
 const DEFAULT_DESKTOP_VIDEOS = ['/videos/banner_video1.mp4', '/videos/banner_video2.mp4'];
 const DEFAULT_MOBILE_VIDEOS = ['/videos/mobile_video1.mp4', '/videos/mobile_video2.mp4'];
@@ -57,7 +58,7 @@ export default function Hero() {
     if (Array.isArray(hero?.quickLinks) && hero.quickLinks.length > 0) {
       return hero.quickLinks.map((item) => ({
         label: item.label,
-        link: item.link?.startsWith('/') || item.link?.startsWith('http') ? item.link : `/${item.link || ''}`,
+        link: toCleanPath(item.link || '/'),
       }));
     }
     return DEFAULT_QUICK_LINKS;

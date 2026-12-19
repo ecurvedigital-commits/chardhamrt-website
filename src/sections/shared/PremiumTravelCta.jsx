@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCmsHome } from '../../cms/useCmsHome.js';
+import { toCleanPath } from '../../routes.js';
 
 const DEFAULT_POINTS = [
   'Experienced Travel Team',
@@ -42,7 +43,7 @@ export default function PremiumTravelCta() {
         }))
       : DEFAULT_STATS;
 
-  const ctaLink = trust?.ctaLink || '/contact_us.html';
+  const ctaLink = toCleanPath(trust?.ctaLink || '/contact-us');
   const isInternal = ctaLink.startsWith('/');
 
   return (
