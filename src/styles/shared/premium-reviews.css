@@ -1192,7 +1192,14 @@
 
 .premium-review-dots {
     position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
     margin-top: 18px !important;
+    margin-bottom: 6px !important;
+    display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px;
