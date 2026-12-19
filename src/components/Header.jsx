@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import NavAnchor from './NavAnchor.jsx';
 import BrochureModal from './BrochureModal.jsx';
-import { NAVIGATION, SEARCH_SUGGESTIONS, FEATURED_TOURS } from '../data/navigation.jsx';
+import { NAVIGATION, FEATURED_TOURS } from '../data/navigation.jsx';
+import { routes } from '../routes.js';
 import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../cms/useCmsHome.js';
 
 /*
@@ -157,14 +159,20 @@ function MobileMenu({ links, open, onClose, onOpenBrochure }) {
   );
 }
 
+const SEARCHABLE_PAGES = routes.filter(
+  (r) =>
+    r.path !== '/' &&
+    r.path !== '/home-preview' &&
+    r.path !== '/test-package' &&
+    r.path !== '/privacy-policy'
+);
+
 function SearchBox() {
+  const navigate = useNavigate();
   const [value, setValue] = useState('');
-  // the text last typed; null until the first keystroke (no item is filtered before that)
-  const [filter, setFilter] = useState(null);
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef(null);
 
-  // close the suggestions when clicking outside the search
   useEffect(() => {
     const onDocClick = (e) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target)) setOpen(false);
@@ -173,7 +181,23 @@ function SearchBox() {
     return () => document.removeEventListener('click', onDocClick);
   }, []);
 
-  const isVisible = (item) => filter === '' || item.toLowerCase().includes(filter);
+  const matches = useMemo(() => {
+    const q = value.trim().toLowerCase();
+    if (!q) return SEARCHABLE_PAGES.slice(0, 8);
+    return SEARCHABLE_PAGES.filter(
+      (page) =>
+        page.title.toLowerCase().includes(q) ||
+        page.path.toLowerCase().includes(q) ||
+        page.legacyPath.toLowerCase().includes(q)
+    );
+  }, [value]);
+
+  const goTo = (page) => {
+    if (!page) return;
+    setValue(page.title);
+    setOpen(false);
+    navigate(page.path);
+  };
 
   return (
     <div className="search-wrapper" ref={wrapperRef}>
@@ -191,32 +215,32 @@ function SearchBox() {
           onFocus={() => setOpen(true)}
           onChange={(e) => {
             setValue(e.target.value);
-            setFilter(e.target.value.trim().toLowerCase());
             setOpen(true);
           }}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && value.trim() !== '') {
-              // Connect the real search page here, e.g.
-              // navigate('/search.html?q=' + encodeURIComponent(value.trim()));
-              console.log('Searching Char Dham:', value.trim());
+            if (e.key === 'Enter' && matches.length > 0) {
+              e.preventDefault();
+              goTo(matches[0]);
             }
           }}
         />
       </div>
       <div className={open ? 'search-result active' : 'search-result'} id="searchResult">
-        {SEARCH_SUGGESTIONS.map((item) => (
-          <div
-            className="search-result-item"
-            key={item}
-            style={filter === null ? undefined : { display: isVisible(item) ? 'block' : 'none' }}
-            onClick={() => {
-              setValue(item);
-              setOpen(false);
-            }}
-          >
-            {item}
+        {matches.length === 0 ? (
+          <div className="search-result-item" style={{ color: '#64748b', cursor: 'default' }}>
+            No matching package found
           </div>
-        ))}
+        ) : (
+          matches.map((page) => (
+            <div
+              className="search-result-item"
+              key={page.path}
+              onClick={() => goTo(page)}
+            >
+              {page.title}
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

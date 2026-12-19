@@ -915,25 +915,45 @@ input {
     }
 
     .main-header {
-        height: 58px !important;
-        min-height: 58px !important;
+        height: 60px !important;
+        min-height: 60px !important;
         padding-top: 4px !important;
         padding-bottom: 4px !important;
+        gap: 18px;
+        align-items: center;
     }
 
     .main-header .logo {
         display: flex;
         align-items: center;
+        justify-content: center;
         flex-shrink: 0;
+        height: 50px !important;
+        width: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        overflow: hidden;
     }
 
     .main-header .logo img {
-        height: 48px;
-        max-height: 48px;
+        height: 46px;
+        max-height: 46px;
         width: auto;
-        max-width: 145px;
+        max-width: 140px;
         object-fit: contain;
         display: block;
+    }
+
+    .main-header .search-wrapper {
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    .main-header .search-box {
+        height: 40px !important;
     }
 
     .navbar {
