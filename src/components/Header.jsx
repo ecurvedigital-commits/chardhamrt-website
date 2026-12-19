@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import NavAnchor from './NavAnchor.jsx';
+import BrochureModal from './BrochureModal.jsx';
 import { NAVIGATION, SEARCH_SUGGESTIONS, FEATURED_TOURS } from '../data/navigation.jsx';
 
 /*
@@ -10,7 +11,13 @@ import { NAVIGATION, SEARCH_SUGGESTIONS, FEATURED_TOURS } from '../data/navigati
 export default function Header({ nav = 'packages' }) {
   const { logoTo, menu, mobile } = NAVIGATION[nav];
   const [menuOpen, setMenuOpen] = useState(false);
+  const [brochureOpen, setBrochureOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const openBrochure = useCallback(() => {
+    setMenuOpen(false);
+    setBrochureOpen(true);
+  }, []);
+  const closeBrochure = useCallback(() => setBrochureOpen(false), []);
 
   return (
     <header className="header">
@@ -55,11 +62,18 @@ export default function Header({ nav = 'packages' }) {
             </div>
           ))}
         </div>
-        <a href="#" className="book-expert"> BOOK YOUR YATRA </a>
+        <div className="nav-actions">
+          <button type="button" className="download-brochure-btn" onClick={openBrochure}>
+            DOWNLOAD BROCHURE
+          </button>
+          <a href="#" className="book-expert"> BOOK YOUR YATRA </a>
+        </div>
       </nav>
 
       {/* MOBILE MENU (opened by the toggle inside MainHeader) */}
-      <MobileMenu links={mobile} open={menuOpen} onClose={closeMenu} />
+      <MobileMenu links={mobile} open={menuOpen} onClose={closeMenu} onOpenBrochure={openBrochure} />
+
+      <BrochureModal open={brochureOpen} onClose={closeBrochure} />
     </header>
   );
 }
@@ -105,7 +119,7 @@ function MainHeader({ logoTo, menuOpen, onToggleMenu }) {
   );
 }
 
-function MobileMenu({ links, open, onClose }) {
+function MobileMenu({ links, open, onClose, onOpenBrochure }) {
   const menuRef = useRef(null);
 
   // close when clicking anywhere outside the menu (toggle clicks never get here)
@@ -125,6 +139,9 @@ function MobileMenu({ links, open, onClose }) {
           {link.arrow && <span className="mobile-arrow">{link.arrow}</span>}{' '}
         </NavAnchor>
       ))}{' '}
+      <button type="button" className="mobile-brochure" onClick={onOpenBrochure}>
+        DOWNLOAD BROCHURE
+      </button>
       <a href="#" className="mobile-book"> BOOK YOUR YATRA </a>
     </div>
   );
