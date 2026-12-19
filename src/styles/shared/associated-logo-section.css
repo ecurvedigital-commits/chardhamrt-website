@@ -796,3 +796,29 @@
             }
 
         }
+
+        .text-logo.incredible-india strong {
+            display: block;
+            color: #1f2937;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+
+        .text-logo.incredible-india em {
+            font-style: normal;
+            color: #ea580c;
+            font-size: 22px;
+            padding: 0 1px;
+        }
+
+        .text-logo.incredible-india small {
+            display: block;
+            margin-top: 6px;
+            color: #15803d;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.3;
+        }

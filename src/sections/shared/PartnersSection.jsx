@@ -118,13 +118,13 @@ export default function PartnersSection() {
                 <h3>Government of Uttarakhand</h3>
                 <p>State Government</p>
               </article>
-              <div className="partners-footer">
-                <span></span>
-                <p>Trusted connections · Reliable service · Better journeys</p>
-                <span></span>
-              </div>
             </div>
           </div>
+        </div>
+        <div className="partners-footer">
+          <span></span>
+          <p>Trusted connections · Reliable service · Better journeys</p>
+          <span></span>
         </div>
       </div>
     </section>

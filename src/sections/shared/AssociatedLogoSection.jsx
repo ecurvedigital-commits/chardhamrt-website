@@ -75,7 +75,10 @@ export default function AssociatedLogoSection() {
             {/* 2. INCREDIBLE INDIA */}
             <div className="associated-logo-card">
               <div className="associated-logo-image">
-                <img src="https://seeklogo.com/images/I/incredible-india-logo-714AD6173A-seeklogo.com.png" alt="Incredible India" />
+                <div className="text-logo incredible-india">
+                  <strong>Incredible<em>!</em>ndia</strong>
+                  <small>Ministry of Tourism<br />Government of India</small>
+                </div>
               </div>
               <div className="associated-logo-name"><h3>Incredible India</h3><span>India Tourism</span></div>
             </div>
@@ -154,7 +157,10 @@ export default function AssociatedLogoSection() {
             </div>
             <div className="associated-logo-card">
               <div className="associated-logo-image">
-                <img src="https://seeklogo.com/images/I/incredible-india-logo-714AD6173A-seeklogo.com.png" alt="Incredible India" />
+                <div className="text-logo incredible-india">
+                  <strong>Incredible<em>!</em>ndia</strong>
+                  <small>Ministry of Tourism<br />Government of India</small>
+                </div>
               </div>
               <div className="associated-logo-name"><h3>Incredible India</h3><span>India Tourism</span></div>
             </div>

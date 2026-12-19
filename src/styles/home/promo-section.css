@@ -73,23 +73,21 @@
             width: 430px;
             height: 275px;
             flex: 0 0 430px;
-            padding: 10px;
-            border-radius: 23px;
+            padding: 8px;
+            border-radius: 20px;
             box-sizing: border-box;
-            background: rgba(255, 255, 255, .85);
-            border: 1px solid rgba(255, 255, 255, .95);
+            background: rgba(255, 255, 255, .95);
+            border: 1px solid rgba(226, 232, 240, .9);
 
             box-shadow:
-                0 20px 40px rgba(29, 55, 100, .13),
-                0 8px 15px rgba(29, 55, 100, .08),
-                inset 0 1px 2px rgba(255, 255, 255, .9);
+                0 16px 32px rgba(29, 55, 100, .12),
+                0 6px 14px rgba(29, 55, 100, .06);
 
-            transform: rotateY(-7deg) rotateX(3deg);
-            transform-style: preserve-3d;
+            transform: none;
 
             transition:
-                transform .65s cubic-bezier(.2, .8, .2, 1),
-                box-shadow .65s ease;
+                transform .35s cubic-bezier(.2, .8, .2, 1),
+                box-shadow .35s ease;
         }
 
         /* IMAGE BACKGROUND */
@@ -142,17 +140,16 @@
             z-index: -1;
         }
 
-        /* IMAGE - KEEP FULL IMAGE VISIBLE */
+        /* IMAGE - FILL CARD CLEANLY */
         .promo-image-bg img {
             display: block;
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
             position: relative;
             z-index: 1;
-            transition: transform .8s ease;
-            filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .20));
+            transition: transform .5s ease;
         }
 
         /* CARD NUMBER */
@@ -168,17 +165,17 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
         }
 
-        /* 3D HOVER */
+        /* HOVER */
         .promo-card:hover {
-            transform: rotateY(0deg) rotateX(0deg) translateY(-15px) scale(1.045);
+            transform: translateY(-8px) scale(1.02);
             box-shadow:
-                0 35px 65px rgba(29, 55, 100, .24),
-                0 15px 25px rgba(29, 55, 100, .12);
+                0 24px 48px rgba(29, 55, 100, .2),
+                0 10px 20px rgba(29, 55, 100, .1);
             z-index: 5;
         }
 
         .promo-card:hover img {
-            transform: scale(1.08) translateZ(15px);
+            transform: scale(1.04);
         }
 
         /* CARD LIGHT REFLECTION */
