@@ -11,9 +11,9 @@
         .cd-hero {
             position: relative;
             width: 100%;
-            height: calc(100vh - 144px);
+            height: calc(100vh - 120px);
             min-height: 460px;
-            max-height: 680px;
+            max-height: 700px;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -49,19 +49,9 @@
             visibility: visible;
         }
 
-        /* DARK OVERLAY */
+        /* DARK OVERLAY — disabled so video displays crystal clear */
         .cd-hero-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-            background:
-                linear-gradient(90deg,
-                    rgba(0, 0, 0, .70) 0%,
-                    rgba(0, 0, 0, .38) 50%,
-                    rgba(0, 0, 0, .15) 100%),
-                linear-gradient(0deg,
-                    rgba(0, 0, 0, .45),
-                    transparent 45%);
+            display: none;
         }
 
         /* DESTINATIONS */

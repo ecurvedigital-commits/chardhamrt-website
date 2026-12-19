@@ -906,3 +906,36 @@ input {
         grid-template-columns: 1fr;
     }
 }
+
+/* COMPACT DESKTOP HEADER */
+@media (min-width: 769px) {
+    .topbar {
+        height: 24px !important;
+        font-size: 11px;
+    }
+
+    .main-header {
+        height: 58px !important;
+        min-height: 58px !important;
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+    }
+
+    .main-header .logo img {
+        max-height: 46px;
+        width: auto;
+    }
+
+    .navbar {
+        height: 38px !important;
+    }
+
+    .dropdown {
+        top: 38px !important;
+    }
+
+    .download-brochure-btn,
+    .book-expert {
+        height: 38px !important;
+    }
+}
