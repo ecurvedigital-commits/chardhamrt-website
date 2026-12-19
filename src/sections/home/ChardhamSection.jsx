@@ -1,6 +1,6 @@
 // @manual — hand-converted (behaviour of the original package filter <script>) + synced with CMS Packages
 import { useMemo, useState } from 'react';
-import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
+import { formatDuration, isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
 
 const DEFAULT_TABS = [
   { filter: 'kedarnath', label: 'Kedarnath & Badrinath' },
@@ -85,7 +85,7 @@ export default function ChardhamSection() {
         alt: pkg.title,
         badge: pkg.badge || 'Popular',
         title: pkg.title,
-        duration: pkg.duration ? `◷ ${pkg.duration}` : '',
+        duration: pkg.duration ? `◷ ${formatDuration(pkg.duration)}` : '',
         description: pkg.shortDescription || DEFAULT_PACKAGES[idx % DEFAULT_PACKAGES.length].description,
       }));
     }

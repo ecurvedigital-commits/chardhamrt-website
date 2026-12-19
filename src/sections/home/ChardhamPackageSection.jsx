@@ -1,6 +1,6 @@
 // @manual — hand-converted (behaviour of the original featured-image <script>) + synced with CMS Packages
 import { FEATURED_IMAGES, useRotatingImage } from '../../hooks/useRotatingImage.js';
-import { isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
+import { formatDuration, isRealCmsMedia, resolveCmsMedia, useCmsHome } from '../../cms/useCmsHome.js';
 
 const DEFAULT_CARDS = [
   { code: 'KD', duration: '4N | 5D', tag: '', title: 'Kedarnath Yatra', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful%20Kedarnath.jpg' },
@@ -21,7 +21,7 @@ export default function ChardhamPackageSection() {
 
   const cmsGrid = (cms?.gridPackages || []).map((pkg, idx) => ({
     code: pkg.code || DEFAULT_CARDS[idx % DEFAULT_CARDS.length].code,
-    duration: pkg.duration || DEFAULT_CARDS[idx % DEFAULT_CARDS.length].duration,
+    duration: formatDuration(pkg.duration, true) || DEFAULT_CARDS[idx % DEFAULT_CARDS.length].duration,
     tag: pkg.dateLabel || pkg.badge || '',
     title: pkg.title,
     image: isRealCmsMedia(pkg.image)

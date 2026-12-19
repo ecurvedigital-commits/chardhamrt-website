@@ -42,6 +42,25 @@ export function isRealCmsMedia(url) {
   );
 }
 
+export function formatDuration(duration, compact = false) {
+  if (!duration) return '';
+  if (typeof duration === 'string') return duration;
+  if (typeof duration === 'object') {
+    const days = duration.days ?? '';
+    const nights = duration.nights ?? '';
+    if (compact) {
+      if (nights && days) return `${nights}N | ${days}D`;
+      if (days) return `${days}D`;
+      if (nights) return `${nights}N`;
+      return '';
+    }
+    if (days && nights) return `${days} Days / ${nights} Nights`;
+    if (days) return `${days} Days`;
+    if (nights) return `${nights} Nights`;
+  }
+  return '';
+}
+
 export function resolveCmsMedia(url) {
   if (!url || typeof url !== 'string') return '';
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
