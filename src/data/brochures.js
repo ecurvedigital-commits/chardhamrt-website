@@ -1,20 +1,21 @@
 /*
  * All trip itineraries shown in the "Download Brochure" modal.
- * If you add real PDF files in public/brochures/, set `pdf: '/brochures/<file>.pdf'`
- * on that package and the Download button will download the PDF directly.
- * Without a PDF file yet, it opens the package page with print/Save-as-PDF support.
+ * When `pdf` is set to a file under public/brochures/, clicking Download PDF
+ * immediately downloads that real PDF brochure on the live website.
+ * Any PDF uploaded later via the CMS overrides this live.
  */
 export const BROCHURE_CATEGORIES = [
   {
     category: 'Char Dham & Do Dham',
     items: [
-      { label: 'Char Dham Package (English)', to: '/chardham_english.html', duration: '9 Nights / 10 Days', pdf: '' },
-      { label: 'Char Dham Package (Hindi)', to: '/chardham.html', duration: '9 Nights / 10 Days', pdf: '' },
-      { label: 'Char Dham Package (Gujarati)', to: '/gujrati.html', duration: '9 Nights / 10 Days', pdf: '' },
-      { label: 'Char Dham Package (10 Days)', to: '/chardham_10days.html', duration: '10 Days', pdf: '' },
-      { label: 'Complete Char Dham Yatra', to: '/complete_chardham.html', duration: 'Full Circuit', pdf: '' },
-      { label: 'Char Dham Family Yatra', to: '/family_yartra.html', duration: 'Family Package', pdf: '' },
-      { label: 'Do Dham (Kedarnath & Badrinath)', to: '/keder_badri.html', duration: 'Do Dham', pdf: '' },
+      { label: 'Char Dham Package (English)', to: '/chardham_english.html', duration: '9 Nights / 10 Days', pdf: '/brochures/char-dham-yatra-9n-10d.pdf' },
+      { label: 'Char Dham Package (Hindi)', to: '/chardham.html', duration: '9 Nights / 10 Days', pdf: '/brochures/char-dham-yatra-9n-10d.pdf' },
+      { label: 'Char Dham Package (Gujarati)', to: '/gujrati.html', duration: '9 Nights / 10 Days', pdf: '/brochures/char-dham-yatra-9n-10d.pdf' },
+      { label: 'Char Dham Package (10 Days)', to: '/chardham_10days.html', duration: '9 Nights / 10 Days', pdf: '/brochures/char-dham-yatra-9n-10d.pdf' },
+      { label: 'Complete Char Dham Yatra', to: '/complete_chardham.html', duration: '11 Nights / 12 Days', pdf: '/brochures/char-dham-yatra-11n-12d.pdf' },
+      { label: 'Char Dham Family Yatra', to: '/family_yartra.html', duration: '11 Nights / 12 Days', pdf: '/brochures/char-dham-yatra-11n-12d.pdf' },
+      { label: 'Do Dham (Kedarnath & Badrinath) — 6 Days', to: '/keder_badri.html', duration: '5 Nights / 6 Days', pdf: '/brochures/do-dham-yatra-5n-6d.pdf' },
+      { label: 'Do Dham (Kedarnath & Badrinath) — 8 Days', to: '/keder_badri.html', duration: '7 Nights / 8 Days', pdf: '/brochures/do-dham-yatra-7n-8d.pdf' },
       { label: 'Do Dham (Gangotri & Yamunotri)', to: '/gangotri_yamnotri.html', duration: 'Do Dham', pdf: '' },
       { label: 'Do Dham (Kedarnath & Gangotri)', to: '/keder_gangotri.html', duration: 'Do Dham', pdf: '' },
       { label: 'Kedarnath Yatra Package', to: '/kedernath.html', duration: 'Ek Dham', pdf: '' },
@@ -51,7 +52,7 @@ export const BROCHURE_CATEGORIES = [
     category: 'International & South India',
     items: [
       { label: 'Dubai Tour Package', to: '/dubai.html', duration: 'International', pdf: '' },
-      { label: 'Nepal Tour Package', to: '/nepal.html', duration: 'International', pdf: '' },
+      { label: 'Nepal Tour Package', to: '/nepal.html', duration: '9 Nights / 10 Days', pdf: '/brochures/nepal-tour-9n-10d.pdf' },
       { label: 'South India Tour Package', to: '/south.html', duration: 'South India', pdf: '' },
     ],
   },
