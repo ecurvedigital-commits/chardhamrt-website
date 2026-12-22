@@ -16,12 +16,15 @@ const resolvePdfUrl = (url) => {
 export default function BrochureModal({ open, onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
-  const [cmsBrochures, setCmsBrochures] = useState([]);
+  const [cmsBrochures, setCmsBrochures] = useState(null); // null = not loaded / offline; array = live CMS source of truth
 
   useEffect(() => {
     if (!open || !CMS_URL || !API_KEY) return undefined;
     let cancelled = false;
-    fetch(`${CMS_URL}/api/public/brochures`, { headers: { 'x-api-key': API_KEY } })
+    fetch(`${CMS_URL}/api/public/brochures`, {
+      headers: { 'x-api-key': API_KEY },
+      cache: 'no-store',
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (!cancelled && Array.isArray(json?.data)) {
@@ -29,7 +32,7 @@ export default function BrochureModal({ open, onClose }) {
         }
       })
       .catch(() => {
-        /* keep built-in brochures if CMS is unreachable */
+        /* keep fallback brochures only if CMS is unreachable */
       });
     return () => {
       cancelled = true;
@@ -50,56 +53,38 @@ export default function BrochureModal({ open, onClose }) {
     };
   }, [open, onClose]);
 
-  const mergedCategories = useMemo(() => {
-    const groups = BROCHURE_CATEGORIES.map((group) => ({
-      category: group.category,
-      items: group.items.map((item) => ({ ...item })),
-    }));
-
-    const byRoute = new Map();
-    const byCategory = new Map();
-    for (const group of groups) {
-      byCategory.set(group.category, group);
-      for (const item of group.items) {
-        if (item.to) byRoute.set(item.to, item);
-      }
-    }
-
-    for (const doc of cmsBrochures) {
-      const pdfUrl = resolvePdfUrl(doc.pdfUrl);
-      const existing = doc.routePath ? byRoute.get(doc.routePath) : null;
-      if (existing) {
-        if (doc.title) existing.label = doc.title;
-        if (doc.duration) existing.duration = doc.duration;
-        if (pdfUrl) {
-          existing.pdf = pdfUrl;
-          existing.fileName = doc.originalName || '';
-        }
-      } else {
+  const categories = useMemo(() => {
+    // Once CMS responds, show ONLY active CMS brochures so deletions & hides take effect immediately
+    if (Array.isArray(cmsBrochures)) {
+      const grouped = new Map();
+      for (const doc of cmsBrochures) {
         const catName = doc.category || 'Char Dham & Do Dham';
-        let targetGroup = byCategory.get(catName);
-        if (!targetGroup) {
-          targetGroup = { category: catName, items: [] };
-          byCategory.set(catName, targetGroup);
-          groups.push(targetGroup);
+        if (!grouped.has(catName)) {
+          grouped.set(catName, []);
         }
-        targetGroup.items.push({
+        grouped.get(catName).push({
+          id: doc._id,
           label: doc.title,
           to: doc.routePath || '',
           duration: doc.duration || 'Itinerary',
-          pdf: pdfUrl,
+          pdf: resolvePdfUrl(doc.pdfUrl),
           fileName: doc.originalName || '',
         });
       }
+      return Array.from(grouped.entries()).map(([category, items]) => ({ category, items }));
     }
 
-    return groups;
+    // Fallback only when CMS is offline / not configured
+    return BROCHURE_CATEGORIES.map((group) => ({
+      category: group.category,
+      items: group.items.map((item) => ({ ...item })),
+    }));
   }, [cmsBrochures]);
 
   if (!open) return null;
 
   const q = query.trim().toLowerCase();
-  const filteredCategories = mergedCategories
+  const filteredCategories = categories
     .map((group) => ({
       ...group,
       items: q
