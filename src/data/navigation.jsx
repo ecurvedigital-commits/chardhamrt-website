@@ -23,6 +23,7 @@ const charDhamPackages = {
 const aboutUs = { label: 'ABOUT US', to: '/about_us.html' };
 const contactUs = { label: 'CONTACT US', to: '/contact_us.html' };
 const reviews = { label: 'CLINT REVIEWS', to: '/review.html' };
+const gallery = { label: 'GALLERY', to: '/gallery' };
 
 export const NAVIGATION = {
   /* current navigation (home page and most package pages) */
@@ -74,6 +75,7 @@ export const NAVIGATION = {
       aboutUs,
       contactUs,
       reviews,
+      gallery,
     ],
     mobile: [
       { label: 'CHAR DHAM YATRA', to: '/complete_chardham.html', arrow: '›' },
@@ -81,6 +83,7 @@ export const NAVIGATION = {
       { label: 'PRIVACY POLICY', to: '/privacy_policy.html', arrow: '›' },
       { label: 'CONTACT US', to: '/contact_us.html', arrow: '›' },
       { label: 'CLINT REVIEWS', to: '/review.html' },
+      { label: 'GALLERY', to: '/gallery' },
     ],
   },
 
@@ -115,6 +118,7 @@ export const NAVIGATION = {
       { label: 'PRIVACY & POLICY', to: '/privacy_policy.html' },
       contactUs,
       reviews,
+      gallery,
     ],
     mobile: [
       { label: 'CHAR DHAM YATRA', href: '#', arrow: '›' },

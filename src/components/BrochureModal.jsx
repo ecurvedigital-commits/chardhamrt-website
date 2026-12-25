@@ -185,13 +185,15 @@ export default function BrochureModal({ open, onClose }) {
                             View
                           </button>
                         )}
-                        <button
-                          type="button"
-                          className="brochure-btn brochure-btn-download"
-                          onClick={() => handleDownload(item)}
-                        >
-                          {item.pdf ? 'Download PDF' : 'PDF'}
-                        </button>
+                        {item.pdf && (
+                          <button
+                            type="button"
+                            className="brochure-btn brochure-btn-download"
+                            onClick={() => handleDownload(item)}
+                          >
+                            Download PDF
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))}

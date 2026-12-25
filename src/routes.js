@@ -18,6 +18,7 @@ export const routes = [
   { path: '/dodham-helicopter', legacyPath: '/dodham_heli.html', title: 'Do Dham Helicopter Packages', Component: lazy(() => import('./pages/DodhamHeli.jsx')) },
   { path: '/dubai', legacyPath: '/dubai.html', title: 'Dubai Tour Packages', Component: lazy(() => import('./pages/Dubai.jsx')) },
   { path: '/family-yatra', legacyPath: '/family_yartra.html', title: 'Char Dham Family Packages', Component: lazy(() => import('./pages/FamilyYartra.jsx')) },
+  { path: '/gallery', legacyPath: '/gallery.html', title: 'Gallery', Component: lazy(() => import('./pages/Gallery.jsx')) },
   { path: '/gangotri', legacyPath: '/gangotri.html', title: 'Gangotri Yatra Packages', Component: lazy(() => import('./pages/Gangotri.jsx')) },
   { path: '/gangotri-yamunotri', legacyPath: '/gangotri_yamnotri.html', title: 'Gangotri Yamunotri Yatra', Component: lazy(() => import('./pages/GangotriYamnotri.jsx')) },
   { path: '/chardham-gujarati', legacyPath: '/gujrati.html', title: 'Char Dham Yatra (Gujarati)', Component: lazy(() => import('./pages/Gujrati.jsx')) },
